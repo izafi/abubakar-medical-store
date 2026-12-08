@@ -319,23 +319,25 @@ export function registerPosManager(Alpine) {
             this.activeInputEl = null;
         },
 
-        onSearchArrowDown(idx) {
+        onSearchArrowDown(idx, event) {
             const suggestions = this.getSuggestionsForRow(idx);
-            if (suggestions.length === 0) return;
-            this.activeRowIdx = idx;
-            if (!this.dropdownOpen) {
-                this.dropdownOpen = true;
-                this.highlightedIdx = 0;
-                this.repositionDropdown();
-            } else {
-                this.highlightedIdx = (this.highlightedIdx + 1) % suggestions.length;
+            if (!this.dropdownOpen || suggestions.length === 0) {
+                return;
             }
+            event?.preventDefault();
+            event?.stopPropagation();
+            this.activeRowIdx = idx;
+            this.highlightedIdx = (this.highlightedIdx + 1) % suggestions.length;
             this.scrollHighlightedIntoView();
         },
 
-        onSearchArrowUp(idx) {
+        onSearchArrowUp(idx, event) {
             const suggestions = this.getSuggestionsForRow(idx);
-            if (!this.dropdownOpen || suggestions.length === 0) return;
+            if (!this.dropdownOpen || suggestions.length === 0) {
+                return;
+            }
+            event?.preventDefault();
+            event?.stopPropagation();
             this.activeRowIdx = idx;
             this.highlightedIdx = (this.highlightedIdx - 1 + suggestions.length) % suggestions.length;
             this.scrollHighlightedIntoView();
@@ -576,18 +578,146 @@ export function registerPosManager(Alpine) {
                 event.preventDefault();
                 event.stopPropagation();
                 this.saveSale('save');
-            } else if (event.key === 'F9') {
+                return;
+            }
+            if (event.key === 'F9') {
                 event.preventDefault();
                 event.stopPropagation();
                 this.saveSale('print');
-            } else if (event.key === 'F4') {
+                return;
+            }
+            if (event.key === 'F4') {
                 event.preventDefault();
                 event.stopPropagation();
                 this.addRowAndFocus();
-            } else if (event.key === 'F8') {
+                return;
+            }
+            if (event.key === 'F8') {
                 event.preventDefault();
                 event.stopPropagation();
                 this.newBill();
+                return;
+            }
+
+            if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
+                this.navigatePosFields(event);
+            }
+        },
+
+        focusNavElement(el) {
+            if (!el) return;
+            el.focus();
+            if (el.tagName === 'INPUT' && (el.type === 'text' || el.type === 'number')) {
+                try {
+                    el.select();
+                } catch {
+                    // Some input types do not support select()
+                }
+            }
+        },
+
+        navigatePosFields(event) {
+            // Do not interfere when modals, custom dropdowns, or custom datepicker are open
+            if (this.addingBuyer || Alpine.store('invoiceModal')?.isOpen) return;
+            const customSelect = document.getElementById('abm-custom-select-popover');
+            if (customSelect && customSelect.style.display === 'block') return;
+            const customDatepicker = document.getElementById('abm-custom-datepicker');
+            if (customDatepicker && customDatepicker.style.display === 'block') return;
+
+            const root = this.$root || this.$el || document;
+            const allFields = Array.from(root.querySelectorAll('[data-pos-nav]')).filter(
+                (el) => !el.disabled && el.offsetParent !== null
+            );
+            if (allFields.length === 0) return;
+
+            const active = document.activeElement;
+            if (!active || !active.hasAttribute('data-pos-nav')) {
+                const isOtherInput = active && ['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName);
+                if (!isOtherInput && (event.key === 'ArrowDown' || event.key === 'ArrowRight')) {
+                    event.preventDefault();
+                    const firstProduct = allFields.find((el) => el.getAttribute('data-pos-nav') === 'product') || allFields[0];
+                    this.focusNavElement(firstProduct);
+                }
+                return;
+            }
+
+            const key = event.key;
+            const navKind = active.getAttribute('data-pos-nav');
+
+            // On Pack, Pcs, and Qty: keep Up/Down locked to change options or adjust values instead of jumping fields
+            if (key === 'ArrowUp' || key === 'ArrowDown') {
+                if (navKind === 'pack' || navKind === 'pcs') {
+                    return;
+                }
+                if (navKind === 'qty') {
+                    const rowIdx = Number(active.getAttribute('data-pos-row'));
+                    if (!Number.isNaN(rowIdx)) {
+                        event.preventDefault();
+                        this.stepQty(rowIdx, key === 'ArrowUp' ? 1 : -1);
+                    }
+                    return;
+                }
+            }
+
+            // If product autocomplete dropdown is open, let ArrowUp/ArrowDown navigate suggestions
+            if (navKind === 'product' && this.dropdownOpen && (key === 'ArrowDown' || key === 'ArrowUp')) {
+                return;
+            }
+
+            // Respect text cursor position inside text inputs and textarea before jumping fields
+            if (active.tagName === 'INPUT' && active.type === 'text') {
+                const len = active.value.length;
+                const start = active.selectionStart ?? 0;
+                const end = active.selectionEnd ?? 0;
+                const allSelected = start === 0 && end === len;
+                if (key === 'ArrowLeft' && !allSelected && start > 0) return;
+                if (key === 'ArrowRight' && !allSelected && end < len) return;
+            } else if (active.tagName === 'TEXTAREA') {
+                const val = active.value;
+                const start = active.selectionStart ?? 0;
+                const end = active.selectionEnd ?? 0;
+                const allSelected = start === 0 && end === val.length;
+                if (key === 'ArrowLeft' && !allSelected && start > 0) return;
+                if (key === 'ArrowRight' && !allSelected && end < val.length) return;
+                if (key === 'ArrowUp' && !allSelected && val.slice(0, start).includes('\n')) return;
+                if (key === 'ArrowDown' && !allSelected && val.slice(end).includes('\n')) return;
+            }
+
+            const currentIdx = allFields.indexOf(active);
+            if (currentIdx === -1) return;
+
+            const rowAttr = active.getAttribute('data-pos-row');
+            const colAttr = active.getAttribute('data-pos-col');
+            let target = null;
+
+            if (rowAttr !== null && colAttr !== null && (key === 'ArrowUp' || key === 'ArrowDown')) {
+                const rowIdx = Number(rowAttr);
+                const colIdx = Number(colAttr);
+                const nextRow = key === 'ArrowDown' ? rowIdx + 1 : rowIdx - 1;
+                target = allFields.find(
+                    (el) =>
+                        el.getAttribute('data-pos-row') === String(nextRow) &&
+                        el.getAttribute('data-pos-col') === String(colIdx)
+                );
+                if (!target) {
+                    if (key === 'ArrowUp') {
+                        target = allFields.find((el) => el.getAttribute('data-pos-nav') === (colIdx <= 1 ? 'buyer' : 'date'));
+                    } else {
+                        target = allFields.find((el) => el.getAttribute('data-pos-nav') === (colIdx <= 1 ? 'note' : 'discount'));
+                    }
+                }
+            } else if (key === 'ArrowRight' || key === 'ArrowDown') {
+                target = allFields[currentIdx + 1] || null;
+            } else if (key === 'ArrowLeft' || key === 'ArrowUp') {
+                target = allFields[currentIdx - 1] || null;
+            }
+
+            if (target) {
+                event.preventDefault();
+                if (navKind === 'product') {
+                    this.closeDropdown();
+                }
+                this.focusNavElement(target);
             }
         },
 

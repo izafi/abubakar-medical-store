@@ -48,6 +48,7 @@
 
                     <select
                         x-model="selectedBuyer"
+                        data-pos-nav="buyer"
                         aria-label="Select Buyer"
                         class="w-full h-9 px-3 text-xs font-bold bg-white border border-slate-200 hover:border-slate-300 rounded-xl text-black focus:outline-none focus:border-[#1C9A58] focus:ring-2 focus:ring-[#1C9A58]/15 cursor-pointer"
                     >
@@ -78,6 +79,7 @@
                     <input
                         type="date"
                         x-model="billDate"
+                        data-pos-nav="date"
                         class="w-full h-9 px-3 text-xs font-bold bg-white border border-slate-200 hover:border-[#1C9A58] rounded-xl text-black focus:outline-none focus:border-[#1C9A58] focus:ring-2 focus:ring-[#1C9A58]/15 cursor-pointer"
                     />
                 </div>
@@ -115,11 +117,14 @@
                                                 :id="'pos-search-' + row.uid"
                                                 type="text"
                                                 autocomplete="off"
+                                                data-pos-nav="product"
+                                                :data-pos-row="idx"
+                                                data-pos-col="0"
                                                 x-model="row.searchQuery"
                                                 @focus="onSearchFocus(idx, $el)"
                                                 @input="onSearchInput(idx, $el)"
-                                                @keydown.arrow-down.prevent="onSearchArrowDown(idx)"
-                                                @keydown.arrow-up.prevent="onSearchArrowUp(idx)"
+                                                @keydown.arrow-down="onSearchArrowDown(idx, $event)"
+                                                @keydown.arrow-up="onSearchArrowUp(idx, $event)"
                                                 @keydown.enter.prevent="onSearchEnter(idx)"
                                                 @keydown.escape.prevent="closeDropdown()"
                                                 placeholder="Search product, code, or formula..."
@@ -131,6 +136,9 @@
                                         <td class="py-2.5 px-2 align-middle">
                                             <select
                                                 x-model="row.pack"
+                                                data-pos-nav="pack"
+                                                :data-pos-row="idx"
+                                                data-pos-col="1"
                                                 class="w-full h-9 px-2 text-xs font-bold bg-white border border-slate-200 rounded-lg text-black focus:outline-none focus:border-[#1C9A58] cursor-pointer"
                                             >
                                                 <template x-for="p in packTypes" :key="p">
@@ -144,6 +152,9 @@
                                             <input
                                                 type="number"
                                                 min="1"
+                                                data-pos-nav="pcs"
+                                                :data-pos-row="idx"
+                                                data-pos-col="2"
                                                 x-model.number="row.pcs"
                                                 class="w-full h-9 px-2 text-xs font-bold text-center bg-white border border-slate-200 rounded-lg text-black focus:outline-none focus:border-[#1C9A58] tabular-nums"
                                             />
@@ -160,6 +171,9 @@
                                                 <input
                                                     type="number"
                                                     min="1"
+                                                    data-pos-nav="qty"
+                                                    :data-pos-row="idx"
+                                                    data-pos-col="3"
                                                     x-model.number="row.qty"
                                                     @change="onQtyInput(idx)"
                                                     @keydown.enter.prevent="onRowFieldEnter(idx)"
@@ -251,6 +265,7 @@
                     <textarea
                         rows="4"
                         x-model="note"
+                        data-pos-nav="note"
                         placeholder="Optional prescription directions, doctor note, or comments..."
                         class="w-full p-3 text-xs font-medium bg-white border border-slate-200 hover:border-slate-300 focus:border-[#1C9A58] focus:ring-2 focus:ring-[#1C9A58]/15 rounded-xl text-black placeholder:text-slate-400 focus:outline-none resize-none"
                     ></textarea>
@@ -276,6 +291,7 @@
                                     min="0"
                                     step="0.01"
                                     x-model="discountValue"
+                                    data-pos-nav="discount"
                                     :placeholder="discountMode === 'percent' ? '%' : '0.00'"
                                     class="w-16 h-8 px-2 text-xs font-mono font-bold text-right bg-white border border-slate-200 rounded-lg text-black focus:outline-none focus:border-[#1C9A58]"
                                 />
@@ -312,11 +328,13 @@
                                         min="0"
                                         step="0.01"
                                         x-model="cashReceived"
+                                        data-pos-nav="received"
                                         placeholder="0.00"
                                         class="w-24 h-8 px-2.5 text-xs font-mono font-bold text-right bg-white border border-slate-200 rounded-lg text-black focus:outline-none focus:border-[#1C9A58]"
                                     />
                                     <select
                                         x-model="paymentMethod"
+                                        data-pos-nav="payment"
                                         aria-label="Payment method"
                                         class="h-8 pl-2.5 pr-6 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[#1C9A58] text-xs font-bold cursor-pointer focus:outline-none focus:border-[#1C9A58] transition"
                                     >

@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "../../abuBakarMedicalStore"
+		},
+		{
+			"path": "../../abuBakarMedicalStore-laravel"
+		},
+		{
+			"path": ".."
+		}
+	],
+	"settings": {}
+}

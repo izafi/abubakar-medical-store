@@ -49,16 +49,6 @@
                     </span>
                     <i data-lucide="arrow-right" class="w-3 h-3 text-[#1C9A58]"></i>
                 </a>
-
-                @permission('medicines', 'add')
-                    <a
-                        href="{{ route('medicines.index') }}"
-                        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#1C9A58] hover:bg-[#158046] active:bg-[#0E6033] text-white font-bold text-xs shadow-xs transition-colors whitespace-nowrap"
-                    >
-                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                        <span>Add New Medicine</span>
-                    </a>
-                @endpermission
             </div>
         </div>
 
