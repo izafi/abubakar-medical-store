@@ -324,7 +324,7 @@
                 </div>
 
                 {{-- Body --}}
-                <form @submit.prevent="saveEmployee()" class="p-3.5 sm:p-5 overflow-y-auto overflow-x-hidden flex-1 space-y-4">
+                <form @submit.prevent="saveEmployee()" autocomplete="off" class="p-3.5 sm:p-5 overflow-y-auto overflow-x-hidden flex-1 space-y-4">
                     {{-- Row 1: Employee ID, Full Name, Username --}}
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
@@ -376,6 +376,10 @@
                                 </div>
                                 <input
                                     type="text"
+                                    name="staff_login_handle"
+                                    autocomplete="off"
+                                    readonly
+                                    onfocus="this.removeAttribute('readonly')"
                                     x-model="formData.username"
                                     placeholder="e.g. tariqpharma"
                                     :class="formErrors.username ? 'border-rose-400 bg-rose-50/30' : 'border-slate-300'"
@@ -399,6 +403,10 @@
                                     </div>
                                     <input
                                         :type="showFormPassword ? 'text' : 'password'"
+                                        name="staff_new_passcode"
+                                        autocomplete="new-password"
+                                        readonly
+                                        onfocus="this.removeAttribute('readonly')"
                                         x-model="formData.password"
                                         placeholder="Min 4 chars"
                                         :class="formErrors.password ? 'border-rose-400 bg-rose-50/30' : 'border-slate-300'"
@@ -479,6 +487,8 @@
                             </div>
                             <input
                                 type="email"
+                                name="staff_contact_email"
+                                autocomplete="off"
                                 x-model="formData.email"
                                 placeholder="employee@abubakarpharmacy.com"
                                 :class="formErrors.email ? 'border-rose-400 bg-rose-50/30' : 'border-slate-300'"
@@ -737,7 +747,7 @@
                         </button>
                     </div>
 
-                    <form @submit.prevent="submitPasswordReset()" class="p-4 space-y-3">
+                    <form @submit.prevent="submitPasswordReset()" autocomplete="off" class="p-4 space-y-3">
                         <div>
                             <label class="block text-[11px] font-bold uppercase tracking-wider text-black mb-1.5">
                                 New Password <span class="text-rose-600">*</span>
@@ -745,6 +755,10 @@
                             <div class="relative">
                                 <input
                                     :type="showModalPassword ? 'text' : 'password'"
+                                    name="staff_reset_passcode"
+                                    autocomplete="new-password"
+                                    readonly
+                                    onfocus="this.removeAttribute('readonly')"
                                     x-model="newPasswordValue"
                                     placeholder="Minimum 4 characters"
                                     required
