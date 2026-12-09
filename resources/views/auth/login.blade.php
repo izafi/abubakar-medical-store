@@ -33,39 +33,13 @@
             identifier: '',
             password: '',
             showPassword: false,
-            requireVerification: true,
             loading: false,
             errorMessage: '',
             successMessage: '',
 
-            verificationToken: '',
-            maskedEmail: '',
-            devCode: '',
-            otpCode: '',
-            secondsLeft: 0,
-            countdownTimer: null,
-
             forgotEmail: '',
             newPassword: '',
             confirmPassword: '',
-
-            startCountdown(seconds) {
-                clearInterval(this.countdownTimer);
-                this.secondsLeft = Number(seconds) || 600;
-                this.countdownTimer = setInterval(() => {
-                    if (this.secondsLeft > 0) {
-                        this.secondsLeft--;
-                    } else {
-                        clearInterval(this.countdownTimer);
-                    }
-                }, 1000);
-            },
-
-            get formattedCountdown() {
-                const m = Math.floor(this.secondsLeft / 60);
-                const s = this.secondsLeft % 60;
-                return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
-            },
 
             redirectAfterAuth(user) {
                 const target = user?.role && user.role !== 'Admin' ? '/pos' : '/';
@@ -85,72 +59,14 @@
                     const res = await window.apiClient.post('/auth/login', {
                         username: this.identifier.trim(),
                         password: this.password,
-                        requireVerification: this.requireVerification,
+                        requireVerification: false,
                     });
 
                     const data = res?.data || {};
-                    if (data.requiresVerification) {
-                        this.verificationToken = data.verificationToken || '';
-                        this.maskedEmail = data.maskedEmail || '';
-                        this.devCode = data.devCode || '';
-                        this.otpCode = '';
-                        this.step = 'verify';
-                        this.startCountdown(data.expiresInSeconds || 600);
-                        this.successMessage = res?.message || 'Enter the 6-digit verification code to continue.';
-                        this.$nextTick(() => this.$refs.otpInput?.focus());
-                        return;
-                    }
-
                     window.abmAlert.toast(`Welcome back, ${data.user?.name || 'Staff'}!`, 'success');
                     this.redirectAfterAuth(data.user);
                 } catch (err) {
                     this.errorMessage = err?.message || 'Sign in failed. Please check your credentials.';
-                } finally {
-                    this.loading = false;
-                }
-            },
-
-            async submitVerification() {
-                this.errorMessage = '';
-                const cleanCode = String(this.otpCode || '').replace(/\D+/g, '');
-                if (cleanCode.length !== 6) {
-                    this.errorMessage = 'Please enter the complete 6-digit verification code.';
-                    return;
-                }
-
-                this.loading = true;
-                try {
-                    const res = await window.apiClient.post('/auth/verify-login', {
-                        verificationToken: this.verificationToken,
-                        code: cleanCode,
-                    });
-                    clearInterval(this.countdownTimer);
-                    const user = res?.data?.user;
-                    window.abmAlert.toast(`Verified & signed in as ${user?.name || 'Staff'}!`, 'success');
-                    this.redirectAfterAuth(user);
-                } catch (err) {
-                    this.errorMessage = err?.message || 'Verification failed. Please check your code.';
-                } finally {
-                    this.loading = false;
-                }
-            },
-
-            async resendCode() {
-                if (!this.verificationToken || this.loading) return;
-                this.errorMessage = '';
-                this.loading = true;
-                try {
-                    const res = await window.apiClient.post('/auth/resend-verification', {
-                        verificationToken: this.verificationToken,
-                    });
-                    const data = res?.data || {};
-                    this.verificationToken = data.verificationToken || this.verificationToken;
-                    this.devCode = data.devCode || '';
-                    this.otpCode = '';
-                    this.startCountdown(data.expiresInSeconds || 600);
-                    this.successMessage = 'A fresh 6-digit verification code has been issued.';
-                } catch (err) {
-                    this.errorMessage = err?.message || 'Unable to resend verification code.';
                 } finally {
                     this.loading = false;
                 }
@@ -200,7 +116,7 @@
             </p>
             <div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[10.5px] font-semibold text-emerald-100">
                 <i data-lucide="lock" class="w-3 h-3"></i>
-                <span x-text="step === 'verify' ? 'Step 2 of 2: Login Verification' : (step === 'forgot' ? 'Account Recovery' : 'Station Access Authentication')"></span>
+                <span x-text="step === 'forgot' ? 'Account Recovery' : 'Station Access Authentication'"></span>
             </div>
         </div>
 
@@ -274,97 +190,14 @@
                     </div>
                 </div>
 
-                {{-- 2-Step Verification Option --}}
-                <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80 cursor-pointer select-none">
-                    <input
-                        type="checkbox"
-                        x-model="requireVerification"
-                        class="w-3.5 h-3.5 rounded border-emerald-400 text-[#1C9A58] focus:ring-[#1C9A58] shrink-0"
-                    >
-                    <div class="text-[11px] leading-tight">
-                        <p class="font-bold text-emerald-950">Require 6-Digit Login Verification</p>
-                        <p class="text-[10.5px] text-emerald-700 mt-0.5">Verifies your station session with a one-time security code.</p>
-                    </div>
-                </label>
-
                 <button
                     type="submit"
                     :disabled="loading"
                     class="w-full h-9 sm:h-10 rounded-xl bg-[#1C9A58] hover:bg-[#158046] active:bg-[#0E6033] text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                 >
-                    <span x-text="loading ? 'Authenticating...' : 'Continue to Sign In'"></span>
+                    <span x-text="loading ? 'Signing in...' : 'Sign In'"></span>
                     <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                 </button>
-            </form>
-
-            {{-- ============================================================= --}}
-            {{-- STEP 2: 6-DIGIT VERIFICATION CODE CHALLENGE                   --}}
-            {{-- ============================================================= --}}
-            <form x-show="step === 'verify'" x-cloak @submit.prevent="submitVerification()" class="space-y-3">
-                <div class="text-center space-y-1">
-                    <p class="text-xs sm:text-sm font-bold text-slate-900">Enter 6-Digit Verification Code</p>
-                    <p class="text-[11px] text-slate-500">
-                        Verification issued for <strong class="text-slate-800" x-text="maskedEmail"></strong>.
-                        Expires in <span class="font-mono font-bold text-emerald-700" x-text="formattedCountdown"></span>.
-                    </p>
-                </div>
-
-                {{-- Local Development Code Helper (only shown when app runs in local environment) --}}
-                <template x-if="devCode">
-                    <div class="rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                        <div>
-                            <span class="font-semibold text-amber-800">Local Verification Code:</span>
-                            <span class="font-mono font-extrabold text-amber-950 tracking-widest ml-1" x-text="devCode"></span>
-                        </div>
-                        <button
-                            type="button"
-                            @click="otpCode = devCode"
-                            class="px-2 py-0.5 rounded-lg bg-amber-200/80 hover:bg-amber-300 text-amber-950 font-bold text-[10.5px] cursor-pointer"
-                        >
-                            Fill Code
-                        </button>
-                    </div>
-                </template>
-
-                <div>
-                    <input
-                        x-ref="otpInput"
-                        type="text"
-                        inputmode="numeric"
-                        maxlength="6"
-                        x-model="otpCode"
-                        placeholder="000000"
-                        required
-                        class="w-full h-12 text-center font-mono text-lg sm:text-xl font-extrabold tracking-[0.3em] sm:tracking-[0.4em] pl-[0.3em] sm:pl-[0.4em] rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 focus:border-[#1C9A58] focus:ring-2 focus:ring-[#1C9A58]/20 outline-none"
-                    >
-                </div>
-
-                <button
-                    type="submit"
-                    :disabled="loading"
-                    class="w-full h-9 sm:h-10 rounded-xl bg-[#1C9A58] hover:bg-[#158046] text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
-                >
-                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-                    <span x-text="loading ? 'Verifying...' : 'Verify & Open Station'"></span>
-                </button>
-
-                <div class="flex items-center justify-between pt-0.5 text-[11px]">
-                    <button
-                        type="button"
-                        @click="step = 'login'; errorMessage = ''; successMessage = ''; otpCode = ''"
-                        class="text-slate-500 hover:text-slate-800 font-semibold cursor-pointer"
-                    >
-                        ← Back to Login
-                    </button>
-                    <button
-                        type="button"
-                        @click="resendCode()"
-                        :disabled="loading"
-                        class="text-[#1C9A58] hover:underline font-bold cursor-pointer disabled:opacity-50"
-                    >
-                        Resend Code
-                    </button>
-                </div>
             </form>
 
             {{-- ============================================================= --}}
@@ -416,11 +249,6 @@
                     ← Return to Sign In
                 </button>
             </form>
-
-            <div class="pt-2.5 border-t border-slate-100 text-center text-[10.5px] text-slate-400 font-medium flex items-center justify-center gap-1.5 flex-wrap">
-                <i data-lucide="shield" class="w-3 h-3 text-emerald-600 shrink-0"></i>
-                <span>Encrypted MySQL Session • Brute-Force &amp; OTP Protected</span>
-            </div>
         </div>
     </div>
 </body>

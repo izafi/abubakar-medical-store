@@ -21,8 +21,10 @@ class LoginVerificationTest extends TestCase
         $this->get('/login')
             ->assertStatus(200)
             ->assertSee('Station Access Authentication')
-            ->assertSee('Require 6-Digit Login Verification')
-            ->assertSee('Enter 6-Digit Verification Code');
+            ->assertSee('Email or Staff Username')
+            ->assertSee('Forgot Password?')
+            ->assertDontSee('Require 6-Digit Login Verification')
+            ->assertDontSee('Encrypted MySQL Session');
     }
 
     public function test_two_step_login_verification_and_resend_and_replay_protection(): void
