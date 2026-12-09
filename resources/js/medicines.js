@@ -106,6 +106,9 @@ export function registerMedicinesManager(Alpine) {
             const batches = this.detailBatches(m);
             if (batches.length === 0) return false;
             return batches.some((b) => {
+                if (b.status === BATCH_STOCK_STATUS.EXPIRED || b.status === BATCH_STOCK_STATUS.NEAR_EXPIRY) {
+                    return true;
+                }
                 const days = this.batchDaysLeft(b);
                 if (days < 0) return true;
                 const qty = Number(b.availableQuantity ?? b.quantity ?? 0);
