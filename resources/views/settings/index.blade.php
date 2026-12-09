@@ -63,7 +63,7 @@
                     :class="activeTab === tab.id
                         ? 'bg-[#1C9A58] text-white shadow-xs'
                         : 'bg-slate-50 hover:bg-slate-100 text-black border border-slate-200'"
-                    class="flex items-center justify-center sm:justify-start gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer"
+                    class="min-w-0 flex items-center justify-center sm:justify-start gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer"
                 >
                     <i :data-lucide="tab.icon" class="w-3.5 h-3.5 shrink-0"></i>
                     <span class="truncate" x-text="tab.label"></span>
@@ -357,34 +357,34 @@
                 </div>
 
                 <div class="space-y-2.5">
-                    <label class="flex items-center justify-between p-3 rounded-lg border border-slate-200 bg-slate-50/50 cursor-pointer">
-                        <div>
+                    <label class="flex items-center justify-between gap-3 p-3 rounded-lg border border-slate-200 bg-slate-50/50 cursor-pointer">
+                        <div class="min-w-0">
                             <div class="text-xs font-bold text-black">Block Expired Medicine Sales</div>
                             <div class="text-[11px] text-slate-500 font-medium mt-0.5">
                                 Strictly prevents staff from adding expired medicine batches to invoices
                             </div>
                         </div>
-                        <input type="checkbox" x-model="policies.blockExpiredSales" class="w-4 h-4 accent-[#1C9A58] rounded border-slate-300 cursor-pointer" />
+                        <input type="checkbox" x-model="policies.blockExpiredSales" class="w-4 h-4 shrink-0 accent-[#1C9A58] rounded border-slate-300 cursor-pointer" />
                     </label>
 
-                    <label class="flex items-center justify-between p-3 rounded-lg border border-slate-200 bg-slate-50/50 cursor-pointer">
-                        <div>
+                    <label class="flex items-center justify-between gap-3 p-3 rounded-lg border border-slate-200 bg-slate-50/50 cursor-pointer">
+                        <div class="min-w-0">
                             <div class="text-xs font-bold text-black">Near-Expiry Warning Prompt</div>
                             <div class="text-[11px] text-slate-500 font-medium mt-0.5">
                                 Displays operational warning when dispensing a batch expiring within the warning horizon
                             </div>
                         </div>
-                        <input type="checkbox" x-model="policies.warnNearExpiryPOS" class="w-4 h-4 accent-[#1C9A58] rounded border-slate-300 cursor-pointer" />
+                        <input type="checkbox" x-model="policies.warnNearExpiryPOS" class="w-4 h-4 shrink-0 accent-[#1C9A58] rounded border-slate-300 cursor-pointer" />
                     </label>
 
-                    <label class="flex items-center justify-between p-3 rounded-lg border border-slate-200 bg-slate-50/50 cursor-pointer">
-                        <div>
+                    <label class="flex items-center justify-between gap-3 p-3 rounded-lg border border-slate-200 bg-slate-50/50 cursor-pointer">
+                        <div class="min-w-0">
                             <div class="text-xs font-bold text-black">Mandatory Batch Selection</div>
                             <div class="text-[11px] text-slate-500 font-medium mt-0.5">
                                 Requires selecting a specific verified batch for accurate FEFO/FIFO deduction
                             </div>
                         </div>
-                        <input type="checkbox" x-model="policies.requireBatchSelection" class="w-4 h-4 accent-[#1C9A58] rounded border-slate-300 cursor-pointer" />
+                        <input type="checkbox" x-model="policies.requireBatchSelection" class="w-4 h-4 shrink-0 accent-[#1C9A58] rounded border-slate-300 cursor-pointer" />
                     </label>
                 </div>
             </div>
@@ -419,14 +419,14 @@
                 </div>
 
                 <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                    <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
                         <div
-                            class="w-10 h-10 rounded-xl bg-[#1C9A58] text-white flex items-center justify-center font-bold text-sm shadow-xs"
+                            class="w-10 h-10 rounded-xl bg-[#1C9A58] text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0"
                             x-text="(currentAdmin.name || 'H').charAt(0).toUpperCase()"
                         ></div>
-                        <div>
-                            <div class="text-sm font-bold text-black" x-text="currentAdmin.name || 'Huzaifa Zafi'"></div>
-                            <div class="text-xs font-semibold text-slate-600 mt-0.5" x-text="currentAdmin.email || 'huzaifazafi156@gmail.com'"></div>
+                        <div class="min-w-0">
+                            <div class="text-sm font-bold text-black truncate" x-text="currentAdmin.name || 'Huzaifa Zafi'"></div>
+                            <div class="text-xs font-semibold text-slate-600 mt-0.5 truncate" x-text="currentAdmin.email || 'huzaifazafi156@gmail.com'"></div>
                             <div class="flex items-center gap-2 mt-1">
                                 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-900 border border-purple-200">
                                     Administrator
@@ -538,7 +538,7 @@
                 </div>
 
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3">
-                    <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60">
+                    <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60 min-w-0">
                         <div class="text-[11px] font-bold text-black uppercase tracking-wider">API SERVICE</div>
                         <div class="text-xs sm:text-sm font-bold text-black mt-1 flex items-center gap-1.5">
                             <span class="w-2 h-2 rounded-full bg-[#1C9A58]"></span>

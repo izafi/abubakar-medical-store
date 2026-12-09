@@ -14,7 +14,7 @@
 >
     <div
         @click.outside="$store.quickAdjustModal.close()"
-        class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[86dvh] sm:max-h-[92vh] flex flex-col overflow-hidden"
+        class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-[calc(100vw-24px)] sm:max-w-2xl max-h-[86dvh] sm:max-h-[92vh] flex flex-col overflow-hidden"
     >
         {{-- =================================================================
              1. MODAL HEADER

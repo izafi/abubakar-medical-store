@@ -320,9 +320,9 @@
 
                         {{-- Payment Method & Amount Received --}}
                         <div class="space-y-2 pt-1">
-                            <div class="flex items-center justify-between gap-2 text-xs">
+                            <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 text-xs">
                                 <span class="font-semibold text-black whitespace-nowrap" x-text="paymentReceivedLabel">Cash received</span>
-                                <div class="flex items-center gap-1.5">
+                                <div class="flex items-center gap-1.5 ml-auto">
                                     <input
                                         type="number"
                                         min="0"
@@ -330,7 +330,7 @@
                                         x-model="cashReceived"
                                         data-pos-nav="received"
                                         placeholder="0.00"
-                                        class="w-24 h-8 px-2.5 text-xs font-mono font-bold text-right bg-white border border-slate-200 rounded-lg text-black focus:outline-none focus:border-[#1C9A58]"
+                                        class="w-20 sm:w-24 h-8 px-2.5 text-xs font-mono font-bold text-right bg-white border border-slate-200 rounded-lg text-black focus:outline-none focus:border-[#1C9A58]"
                                     />
                                     <select
                                         x-model="paymentMethod"
@@ -383,7 +383,7 @@
                     </div>
 
                     {{-- Bottom 3-Stat Strip (QTY TOTAL | PURCHASE PRICE | PROFIT) --}}
-                    <div class="rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-2.5 grid grid-cols-3 text-center divide-x divide-slate-200">
+                    <div class="rounded-xl border border-slate-200 bg-slate-50/60 px-2 sm:px-4 py-2.5 grid grid-cols-3 text-center divide-x divide-slate-200">
                         <div>
                             <p class="text-[10px] font-bold text-slate-600 uppercase tracking-wider">Qty Total</p>
                             <p class="font-mono text-xs font-extrabold text-black mt-0.5 tabular-nums" x-text="totalQty > 0 ? totalQty : '—'">&mdash;</p>
@@ -511,7 +511,7 @@
         >
             <div
                 @click.outside="closeAddBuyer()"
-                class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-[calc(100vw-32px)] sm:max-w-md overflow-hidden"
+                class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-[calc(100vw-32px)] sm:max-w-md max-h-[90dvh] overflow-y-auto"
             >
                 <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3">
                     <h3 class="text-base font-extrabold text-black tracking-tight">Add New Buyer / Customer</h3>

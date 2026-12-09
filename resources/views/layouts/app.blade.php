@@ -37,8 +37,8 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>
-<body class="bg-[#F4F7F5] text-gray-900 antialiased selection:bg-[#1C9A58] selection:text-white">
-    <div id="app-shell" x-data="appLayout" class="min-h-screen bg-[#F4F7F5] flex flex-row font-sans text-gray-900">
+<body class="bg-[#F4F7F5] text-gray-900 antialiased selection:bg-[#1C9A58] selection:text-white overflow-x-clip">
+    <div id="app-shell" x-data="appLayout" class="min-h-screen bg-[#F4F7F5] flex flex-row font-sans text-gray-900 overflow-x-clip">
         {{-- Collapsible Desktop & Mobile Drawer Sidebar --}}
         @include('partials.sidebar')
 
@@ -46,7 +46,7 @@
         <div class="flex-1 flex flex-col min-w-0 transition-all duration-300">
             @include('partials.header')
 
-            <main class="flex-1 p-3 sm:p-5 lg:p-6 xl:p-8 max-w-7xl w-full mx-auto">
+            <main class="flex-1 min-w-0 p-3 sm:p-5 lg:p-6 xl:p-8 max-w-7xl w-full mx-auto">
                 @yield('content')
             </main>
         </div>

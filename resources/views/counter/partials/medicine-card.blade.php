@@ -1,7 +1,7 @@
 {{-- =========================================================================
      MEDICINE COUNTER CARD (Mirrors MedicineCard.jsx + FEFO Batch & Stepper)
      ========================================================================= --}}
-<div class="flex flex-col justify-between h-full bg-white rounded-xl border border-slate-300 hover:border-[#1C9A58] p-4 shadow-xs hover:shadow-md transition-all">
+<div class="flex flex-col justify-between h-full min-w-0 bg-white rounded-xl border border-slate-300 hover:border-[#1C9A58] p-4 shadow-xs hover:shadow-md transition-all">
     <div>
         {{-- Top Header: IDs, Type, Category & Selling Price --}}
         <div class="flex items-start justify-between gap-2">
@@ -41,9 +41,9 @@
         {{-- Rack / Shelf Location & Stock Availability Badge --}}
         <div class="mt-3 pt-2.5 border-t border-slate-200 space-y-2 text-xs">
             <div class="flex items-center justify-between gap-2">
-                <span class="inline-flex items-center gap-1 text-black font-bold text-[11px]">
+                <span class="inline-flex items-center gap-1 text-black font-bold text-[11px] min-w-0 truncate">
                     <i data-lucide="map-pin" class="w-3.5 h-3.5 text-purple-600 shrink-0"></i>
-                    <span x-text="`${activeBatchRack(med)}, ${activeBatchShelf(med)}`"></span>
+                    <span class="truncate" x-text="`${activeBatchRack(med)}, ${activeBatchShelf(med)}`"></span>
                 </span>
 
                 <span

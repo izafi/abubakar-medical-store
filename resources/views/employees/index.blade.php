@@ -308,23 +308,23 @@
 
             <div class="relative w-full max-w-[calc(100vw-24px)] sm:max-w-4xl bg-white rounded-2xl shadow-2xl border border-slate-200/90 z-10 flex flex-col max-h-[86dvh] sm:max-h-[calc(100vh-3.5rem)] overflow-hidden">
                 {{-- Header --}}
-                <div class="flex items-start justify-between p-3.5 sm:p-5 border-b border-slate-200/80 shrink-0 bg-white">
-                    <div class="flex items-center gap-3">
+                <div class="flex items-start justify-between gap-2 p-3.5 sm:p-5 border-b border-slate-200/80 shrink-0 bg-white">
+                    <div class="flex items-center gap-3 min-w-0 flex-1">
                         <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 via-[#1C9A58] to-teal-400 text-white shadow-xs flex items-center justify-center shrink-0">
                             <i :data-lucide="editingEmployee ? 'user-cog' : 'user-plus'" class="w-5 h-5"></i>
                         </div>
-                        <div>
-                            <h2 class="text-base sm:text-lg font-bold text-black tracking-tight leading-tight" x-text="editingEmployee ? `Edit Employee: ${editingEmployee.name}` : 'Register New Employee'"></h2>
+                        <div class="min-w-0 flex-1">
+                            <h2 class="text-base sm:text-lg font-bold text-black tracking-tight leading-tight truncate" x-text="editingEmployee ? `Edit Employee: ${editingEmployee.name}` : 'Register New Employee'"></h2>
                             <p class="text-xs text-slate-600 font-semibold mt-0.5" x-text="editingEmployee ? `Updating credentials and permissions for ID: ${editingEmployee.employeeId}` : 'Manage credentials and customize module-by-module permission access.'"></p>
                         </div>
                     </div>
-                    <button type="button" @click="isFormOpen = false" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">
+                    <button type="button" @click="isFormOpen = false" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer shrink-0">
                         <i data-lucide="x" class="w-5 h-5"></i>
                     </button>
                 </div>
 
                 {{-- Body --}}
-                <form @submit.prevent="saveEmployee()" class="p-3.5 sm:p-5 overflow-y-auto space-y-4">
+                <form @submit.prevent="saveEmployee()" class="p-3.5 sm:p-5 overflow-y-auto overflow-x-hidden flex-1 space-y-4">
                     {{-- Row 1: Employee ID, Full Name, Username --}}
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
@@ -602,23 +602,23 @@
             >
                 <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs" @click="viewingEmployee = null"></div>
 
-                <div class="relative w-full max-w-xl bg-white rounded-2xl shadow-2xl border border-slate-200/90 z-10 flex flex-col max-h-[calc(100vh-3rem)] overflow-hidden">
-                    <div class="flex items-start justify-between p-4 sm:p-5 border-b border-slate-200/80 bg-white">
-                        <div class="flex items-center gap-3">
+                <div class="relative w-full max-w-[calc(100vw-24px)] sm:max-w-xl bg-white rounded-2xl shadow-2xl border border-slate-200/90 z-10 flex flex-col max-h-[88dvh] sm:max-h-[calc(100vh-3rem)] overflow-hidden">
+                    <div class="flex items-start justify-between gap-2 p-3.5 sm:p-5 border-b border-slate-200/80 bg-white shrink-0">
+                        <div class="flex items-center gap-3 min-w-0 flex-1">
                             <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 via-[#1C9A58] to-teal-400 text-white flex items-center justify-center shrink-0">
                                 <i data-lucide="user" class="w-5 h-5"></i>
                             </div>
-                            <div>
-                                <h2 class="text-base sm:text-lg font-bold text-black leading-tight" x-text="`Employee Profile: ${viewingEmployee.name}`"></h2>
-                                <p class="text-xs text-slate-600 font-semibold mt-0.5" x-text="`Employee ID: ${viewingEmployee.employeeId} • Role: ${viewingEmployee.role}`"></p>
+                            <div class="min-w-0 flex-1">
+                                <h2 class="text-base sm:text-lg font-bold text-black leading-tight truncate" x-text="`Employee Profile: ${viewingEmployee.name}`"></h2>
+                                <p class="text-xs text-slate-600 font-semibold mt-0.5 truncate" x-text="`Employee ID: ${viewingEmployee.employeeId} • Role: ${viewingEmployee.role}`"></p>
                             </div>
                         </div>
-                        <button type="button" @click="viewingEmployee = null" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">
+                        <button type="button" @click="viewingEmployee = null" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer shrink-0">
                             <i data-lucide="x" class="w-5 h-5"></i>
                         </button>
                     </div>
 
-                    <div class="p-4 overflow-y-auto space-y-3 text-xs">
+                    <div class="p-3.5 sm:p-4 overflow-y-auto overflow-x-hidden flex-1 space-y-3 text-xs">
                         <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-300 flex items-center justify-between gap-2.5">
                             <div class="flex items-center gap-2.5 min-w-0">
                                 <div
@@ -688,7 +688,7 @@
                         </div>
                     </div>
 
-                    <div class="p-3 sm:px-5 sm:py-3.5 bg-slate-50 border-t border-slate-200/80 flex items-center justify-end gap-2">
+                    <div class="p-3 sm:px-5 sm:py-3.5 bg-slate-50 border-t border-slate-200/80 flex items-center justify-end gap-2 shrink-0">
                         <button
                             type="button"
                             @click="viewingEmployee = null"
@@ -721,7 +721,7 @@
             >
                 <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs" @click="passwordTarget = null"></div>
 
-                <div class="relative w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200/90 z-10 overflow-hidden">
+                <div class="relative w-full max-w-[calc(100vw-24px)] sm:max-w-md max-h-[90dvh] overflow-y-auto bg-white rounded-2xl shadow-2xl border border-slate-200/90 z-10">
                     <div class="flex items-start justify-between p-4 border-b border-slate-200/80">
                         <div class="flex items-center gap-3">
                             <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-600 via-amber-500 to-yellow-400 text-white flex items-center justify-center shrink-0">

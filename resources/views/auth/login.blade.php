@@ -26,7 +26,7 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-dvh bg-gradient-to-br from-[#0A291F] via-[#0F3A2C] to-[#081F18] flex items-center justify-center p-3 sm:p-4 font-sans text-slate-900 antialiased overflow-y-auto">
+<body class="min-h-dvh bg-gradient-to-br from-[#0A291F] via-[#0F3A2C] to-[#081F18] flex items-center justify-center p-3 sm:p-4 font-sans text-slate-900 antialiased overflow-y-auto overflow-x-clip">
     <div
         x-data="{
             step: 'login',
@@ -335,7 +335,7 @@
                         x-model="otpCode"
                         placeholder="000000"
                         required
-                        class="w-full h-12 text-center font-mono text-xl font-extrabold tracking-[0.4em] rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 focus:border-[#1C9A58] focus:ring-2 focus:ring-[#1C9A58]/20 outline-none"
+                        class="w-full h-12 text-center font-mono text-lg sm:text-xl font-extrabold tracking-[0.3em] sm:tracking-[0.4em] pl-[0.3em] sm:pl-[0.4em] rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 focus:border-[#1C9A58] focus:ring-2 focus:ring-[#1C9A58]/20 outline-none"
                     >
                 </div>
 

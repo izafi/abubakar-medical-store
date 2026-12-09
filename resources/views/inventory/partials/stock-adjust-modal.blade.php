@@ -5,16 +5,16 @@
     x-cloak
     x-show="showAdjustModal && adjustingBatch"
     @keydown.escape.window="if (showAdjustModal && !isAdjustingStock) closeAdjustModal()"
-    class="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/50 backdrop-blur-xs"
+    class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/50 backdrop-blur-xs"
     role="dialog"
     aria-modal="true"
 >
     <div
         @click.outside="if (!isAdjustingStock) closeAdjustModal()"
-        class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-xl max-h-[92vh] flex flex-col overflow-hidden"
+        class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-[calc(100vw-24px)] sm:max-w-xl max-h-[88dvh] sm:max-h-[92vh] flex flex-col overflow-hidden"
     >
         {{-- Modal Header --}}
-        <div class="px-5 py-3.5 border-b border-slate-200 bg-slate-50/80 flex items-center justify-between gap-2 shrink-0">
+        <div class="px-3.5 sm:px-5 py-3 sm:py-3.5 border-b border-slate-200 bg-slate-50/80 flex items-center justify-between gap-2 shrink-0">
             <div class="flex items-center gap-2.5 min-w-0">
                 <div class="w-9 h-9 rounded-xl bg-[#1C9A58] text-white flex items-center justify-center shrink-0">
                     <i data-lucide="boxes" class="w-5 h-5"></i>
@@ -48,7 +48,7 @@
         </div>
 
         {{-- Body --}}
-        <form id="stockAdjustForm" @submit.prevent="submitStockAdjustment()" class="p-4 sm:p-5 overflow-y-auto space-y-3.5 flex-1">
+        <form id="stockAdjustForm" @submit.prevent="submitStockAdjustment()" class="p-3 sm:p-5 overflow-y-auto overflow-x-hidden space-y-3 sm:space-y-3.5 flex-1">
             {{-- 1. Choose Adjustment Operation (ADD | REMOVE | SET) --}}
             <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2.5">
                 <div class="flex items-center justify-between">

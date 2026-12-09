@@ -273,7 +273,7 @@ class SalesHistoryAndReturnTest extends TestCase
             ->assertSee('Sales History &amp; Audit Logs', false)
             ->assertSee('salesHistoryManager')
             ->assertSee('Avg. Order Value')
-            ->assertSee('Cash vs Card')
+            ->assertSee('Payment Methods')
             ->assertSee('Process Customer Item Return')
             ->assertSee('CASH MEMO / TAX INVOICE');
 

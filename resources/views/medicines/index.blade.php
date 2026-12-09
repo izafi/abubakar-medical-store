@@ -137,25 +137,27 @@
                     </select>
 
                     {{-- View Mode Toggle (Table vs Cards) --}}
-                    <div class="hidden sm:flex items-center bg-gray-100 p-0.5 rounded-lg border border-gray-200 shrink-0">
-                        <button
-                            type="button"
-                            @click="viewMode = 'table'"
-                            :class="viewMode === 'table' ? 'bg-white text-[#1C9A58] shadow-xs' : 'text-gray-500 hover:text-black'"
-                            class="p-1.5 rounded-md transition-all cursor-pointer"
-                            title="Table View"
-                        >
-                            <i data-lucide="list" class="w-4 h-4"></i>
-                        </button>
-                        <button
-                            type="button"
-                            @click="viewMode = 'cards'"
-                            :class="viewMode === 'cards' ? 'bg-white text-[#1C9A58] shadow-xs' : 'text-gray-500 hover:text-black'"
-                            class="p-1.5 rounded-md transition-all cursor-pointer"
-                            title="Card Grid View"
-                        >
-                            <i data-lucide="layout-grid" class="w-4 h-4"></i>
-                        </button>
+                    <div class="col-span-2 sm:col-span-1 flex items-center justify-end sm:justify-start">
+                        <div class="inline-flex items-center bg-gray-100 p-0.5 rounded-lg border border-gray-200 shrink-0">
+                            <button
+                                type="button"
+                                @click="viewMode = 'table'"
+                                :class="viewMode === 'table' ? 'bg-white text-[#1C9A58] shadow-xs' : 'text-gray-500 hover:text-black'"
+                                class="p-1.5 rounded-md transition-all cursor-pointer"
+                                title="Table View"
+                            >
+                                <i data-lucide="list" class="w-4 h-4"></i>
+                            </button>
+                            <button
+                                type="button"
+                                @click="viewMode = 'cards'"
+                                :class="viewMode === 'cards' ? 'bg-white text-[#1C9A58] shadow-xs' : 'text-gray-500 hover:text-black'"
+                                class="p-1.5 rounded-md transition-all cursor-pointer"
+                                title="Card Grid View"
+                            >
+                                <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>

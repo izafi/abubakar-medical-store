@@ -461,7 +461,7 @@
                                 <tr x-cloak x-show="expandedInvoice === sale.invoiceNumber" class="bg-slate-50/80">
                                     <td colspan="8" class="px-4 py-3">
                                         <div class="rounded-xl border border-slate-200 bg-white overflow-hidden">
-                                            <div class="px-3 py-2 bg-slate-100/80 border-b border-slate-200 flex items-center justify-between text-[11px]">
+                                            <div class="px-3 py-2 bg-slate-100/80 border-b border-slate-200 flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
                                                 <span class="font-extrabold text-black uppercase tracking-wider">
                                                     Line Items for <span class="font-mono text-[#1C9A58]" x-text="sale.invoiceNumber"></span>
                                                 </span>
@@ -519,7 +519,7 @@
             {{-- Pagination Footer --}}
             <div class="px-4 py-2.5 border-t border-slate-300 bg-slate-50 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-semibold text-black">
                 <span x-text="`Showing ${paginationStart} to ${paginationEnd} of ${filteredSales.length} invoices`"></span>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center justify-center gap-2">
                     <select
                         x-model.number="pageSize"
                         @change="currentPage = 1"
@@ -559,22 +559,22 @@
         >
             <div
                 @click.outside="if (!isReturning) closeReturnModal()"
-                class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden"
+                class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-[calc(100vw-24px)] sm:max-w-lg max-h-[88dvh] flex flex-col overflow-hidden"
             >
-                <div class="bg-[#0F3A2C] px-5 py-3.5 text-white flex items-center justify-between">
-                    <div class="flex items-center gap-2">
-                        <i data-lucide="rotate-ccw" class="w-4 h-4 text-amber-300"></i>
-                        <div>
-                            <h3 class="text-sm font-extrabold">Process Customer Item Return</h3>
-                            <p class="text-[11px] text-emerald-200" x-text="`Invoice #${returnTargetSale?.invoiceNumber || ''} • Restores batch stock & logs audit`"></p>
+                <div class="bg-[#0F3A2C] px-3.5 sm:px-5 py-3 sm:py-3.5 text-white flex items-center justify-between gap-2 shrink-0">
+                    <div class="flex items-center gap-2 min-w-0 flex-1">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4 text-amber-300 shrink-0"></i>
+                        <div class="min-w-0">
+                            <h3 class="text-sm font-extrabold truncate">Process Customer Item Return</h3>
+                            <p class="text-[11px] text-emerald-200 truncate" x-text="`Invoice #${returnTargetSale?.invoiceNumber || ''} • Restores batch stock & logs audit`"></p>
                         </div>
                     </div>
-                    <button type="button" @click="closeReturnModal()" :disabled="isReturning" class="p-1 rounded-lg text-white/70 hover:text-white cursor-pointer">
+                    <button type="button" @click="closeReturnModal()" :disabled="isReturning" class="p-1 rounded-lg text-white/70 hover:text-white cursor-pointer shrink-0">
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
 
-                <form @submit.prevent="submitCustomerReturn()" class="p-5 space-y-3.5 text-xs">
+                <form @submit.prevent="submitCustomerReturn()" class="p-3.5 sm:p-5 overflow-y-auto overflow-x-hidden flex-1 space-y-3.5 text-xs">
                     {{-- Select Line Item --}}
                     <div>
                         <label class="block text-[11px] font-bold uppercase tracking-wider text-black mb-1">
@@ -595,7 +595,7 @@
                     </div>
 
                     {{-- Return Quantity --}}
-                    <div class="grid grid-cols-2 gap-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label class="block text-[11px] font-bold uppercase tracking-wider text-black mb-1">
                                 Return Quantity <span class="text-rose-600">*</span>

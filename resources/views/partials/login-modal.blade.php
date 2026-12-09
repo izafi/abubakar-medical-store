@@ -138,7 +138,7 @@
         aria-hidden="true"
     ></div>
 
-    <div class="relative z-10 w-full max-w-[calc(100vw-28px)] sm:max-w-[395px] max-h-[88dvh] sm:max-h-none bg-white rounded-2xl shadow-2xl border border-emerald-900/10 overflow-hidden flex flex-col">
+    <div class="relative z-10 w-full max-w-[calc(100vw-24px)] sm:max-w-[395px] max-h-[90dvh] bg-white rounded-2xl shadow-2xl border border-emerald-900/10 overflow-hidden flex flex-col">
         {{-- Brand Header --}}
         <div class="px-4 sm:px-5 py-3 sm:py-4 bg-gradient-to-br from-[#0F3A2C] via-[#144D3A] to-[#0A291F] text-white text-center relative overflow-hidden shrink-0">
             <div class="absolute -top-12 -right-12 w-28 h-28 bg-[#1C9A58]/20 rounded-full blur-2xl"></div>
@@ -160,7 +160,7 @@
             </div>
 
             <h2 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight">
-                {{ $storeSettings->storeName ?? 'Abu Bakar Medical Store' }}
+                {{ $storeSettings->store_name ?? 'Abu Bakar Medical Store' }}
             </h2>
             <p class="text-[10px] text-[#A3D9BE] font-bold tracking-wider uppercase mt-0.5">
                 {{ $storeSettings->tagline ?? 'PHARMACY INVENTORY SYSTEM' }}
@@ -354,18 +354,18 @@
                     <span x-text="forgotSuccess"></span>
                 </div>
 
-                <div class="flex items-center gap-2 pt-1">
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-1">
                     <button
                         type="submit"
                         :disabled="isForgotLoading"
-                        class="flex-1 h-9 rounded-lg bg-[#1C9A58] hover:bg-[#0F3A2C] text-white font-bold text-xs flex items-center justify-center gap-1 transition-colors cursor-pointer disabled:opacity-50"
+                        class="flex-1 h-9 px-3 rounded-lg bg-[#1C9A58] hover:bg-[#0F3A2C] text-white font-bold text-xs flex items-center justify-center gap-1 transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
                     >
                         <span x-text="isForgotLoading ? 'Resetting...' : 'Save New Password'"></span>
                     </button>
                     <button
                         type="button"
                         @click="mode = 'login'; errorMessage = ''; forgotSuccess = ''"
-                        class="h-9 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-colors cursor-pointer"
+                        class="h-9 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-colors cursor-pointer whitespace-nowrap"
                     >
                         Back to Sign In
                     </button>

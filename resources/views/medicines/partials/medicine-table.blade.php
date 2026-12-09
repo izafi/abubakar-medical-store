@@ -252,7 +252,7 @@
 <div
     x-cloak
     x-show="filteredMedicines.length > 0 && viewMode === 'cards'"
-    class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5"
+    class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3.5"
 >
     <template x-for="med in paginatedMedicines" :key="'card-' + (med.id || med.medicineId)">
         <div class="bg-white rounded-xl border border-slate-300 shadow-xs p-4 flex flex-col justify-between gap-3">

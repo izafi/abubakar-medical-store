@@ -5,21 +5,21 @@
     x-cloak
     x-show="showFormModal"
     @keydown.escape.window="if (showFormModal && !isSubmitting) closeFormModal()"
-    class="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/50 backdrop-blur-xs"
+    class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/50 backdrop-blur-xs"
     role="dialog"
     aria-modal="true"
 >
     <div
         @click.outside="if (!isSubmitting) closeFormModal()"
-        class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden"
+        class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-[calc(100vw-24px)] sm:max-w-3xl max-h-[88dvh] sm:max-h-[92vh] flex flex-col overflow-hidden"
     >
         {{-- Modal Header --}}
-        <div class="px-5 py-3.5 border-b border-slate-200 bg-slate-50/80 flex items-center justify-between shrink-0">
-            <div class="flex items-center gap-2.5">
+        <div class="px-3.5 sm:px-5 py-3 sm:py-3.5 border-b border-slate-200 bg-slate-50/80 flex items-center justify-between gap-2 shrink-0">
+            <div class="flex items-center gap-2.5 min-w-0 flex-1">
                 <div class="w-9 h-9 rounded-xl bg-emerald-100 border border-emerald-200 flex items-center justify-center shrink-0">
                     <i data-lucide="pill" class="w-4 h-4 text-[#1C9A58]"></i>
                 </div>
-                <div>
+                <div class="min-w-0 flex-1">
                     <h2
                         class="text-base font-extrabold text-black tracking-tight"
                         x-text="isEditing ? 'Edit Medicine Details' : 'Add New Medicine'"
@@ -45,7 +45,7 @@
         </div>
 
         {{-- Scrollable Form Body --}}
-        <form id="medicineCatalogForm" novalidate @submit.prevent="submitForm()" class="p-4 sm:p-5 overflow-y-auto space-y-3.5 flex-1">
+        <form id="medicineCatalogForm" novalidate @submit.prevent="submitForm()" class="p-3 sm:p-5 overflow-y-auto overflow-x-hidden space-y-3 sm:space-y-3.5 flex-1">
             {{-- =================================================================
                  CARD 1: MEDICINE IDENTITY & DISTRIBUTOR (Emerald Theme)
                  ================================================================= --}}
@@ -376,7 +376,7 @@
                 </div>
 
                 {{-- Row 2: Dates, Rack, Shelf, Supplier --}}
-                <div class="pt-2.5 border-t border-amber-200/80 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div class="pt-2.5 border-t border-amber-200/80 grid grid-cols-1 sm:grid-cols-4 gap-2.5">
                     <div>
                         <label class="block text-[11px] font-bold text-black mb-1">Mfg Date</label>
                         <input
@@ -428,7 +428,7 @@
         </form>
 
         {{-- Sticky Modal Footer --}}
-        <div class="px-5 py-3 border-t border-slate-200 bg-slate-50 flex items-center justify-end gap-2.5 shrink-0">
+        <div class="px-3.5 sm:px-5 py-3 border-t border-slate-200 bg-slate-50 flex items-center justify-end gap-2.5 shrink-0">
             <button
                 type="button"
                 @click="closeFormModal()"

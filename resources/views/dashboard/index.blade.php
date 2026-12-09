@@ -34,10 +34,10 @@
             </div>
         </div>
 
-        <div class="flex items-center gap-2 shrink-0 flex-nowrap self-start sm:self-auto">
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0 w-full sm:w-auto">
             <a
                 href="{{ route('inventory.index') }}"
-                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-black text-xs font-bold shadow-2xs transition whitespace-nowrap"
+                class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-black text-xs font-bold shadow-2xs transition whitespace-nowrap"
             >
                 <i data-lucide="boxes" class="w-3.5 h-3.5 text-[#1C9A58]"></i>
                 <span>Inventory Control</span>
@@ -45,7 +45,7 @@
 
             <a
                 href="{{ route('pos.index') }}"
-                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#1C9A58] hover:bg-[#158046] text-white text-xs font-bold shadow-xs transition whitespace-nowrap"
+                class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-[#1C9A58] hover:bg-[#158046] text-white text-xs font-bold shadow-xs transition whitespace-nowrap"
             >
                 <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>
                 <span>Open POS Counter</span>
@@ -190,9 +190,9 @@
     {{-- =========================================================================
          3. 3-COLUMN CHARTS ROW (Revenue Curve, Stock Purchases, Stock by Category)
          ========================================================================= --}}
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-3.5">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
         {{-- Chart 1: Revenue Curve (14 Days) --}}
-        <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 flex flex-col">
+        <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 flex flex-col min-w-0 overflow-hidden">
             <div class="flex items-start justify-between gap-2 mb-3">
                 <div class="flex items-center gap-2 min-w-0">
                     <span class="w-6 h-6 rounded-md bg-[#1C9A58] text-white flex items-center justify-center shrink-0">
@@ -254,7 +254,7 @@
         </div>
 
         {{-- Chart 2: Stock Purchases (14 Days) --}}
-        <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 flex flex-col">
+        <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 flex flex-col min-w-0 overflow-hidden">
             <div class="flex items-start justify-between gap-2 mb-3">
                 <div class="flex items-center gap-2 min-w-0">
                     <span class="w-6 h-6 rounded-md bg-blue-600 text-white flex items-center justify-center shrink-0">
@@ -300,7 +300,7 @@
         </div>
 
         {{-- Chart 3: Stock by Category --}}
-        <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 flex flex-col">
+        <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 flex flex-col min-w-0 overflow-hidden md:col-span-2 lg:col-span-1">
             <div class="flex items-start justify-between gap-2 mb-3">
                 <div class="flex items-center gap-2 min-w-0">
                     <span class="w-6 h-6 rounded-md bg-purple-600 text-white flex items-center justify-center shrink-0">
@@ -378,10 +378,10 @@
                 </template>
 
                 <template x-for="batch in lowStockList.slice(0, 5)" :key="batch.id || batch.batchId">
-                    <div class="py-2.5 first:pt-1 last:pb-0 flex items-center justify-between gap-2">
-                        <div class="min-w-0">
+                    <div class="py-2.5 first:pt-1 last:pb-0 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
+                        <div class="min-w-0 flex-1">
                             <p class="text-xs font-bold text-black truncate" x-text="batchTitle(batch)"></p>
-                            <div class="flex items-center gap-1.5 mt-0.5 text-[10.5px] text-black font-medium">
+                            <div class="flex flex-wrap items-center gap-1.5 mt-0.5 text-[10.5px] text-black font-medium">
                                 <span class="font-mono font-bold bg-white border border-slate-200 rounded px-1.5 py-0.2" x-text="batch.batchNumber"></span>
                                 <template x-if="shortRackShelf(batch)">
                                     <span x-text="`• ${shortRackShelf(batch)}`"></span>
@@ -433,10 +433,10 @@
                 </template>
 
                 <template x-for="batch in expiringSoonList.slice(0, 5)" :key="batch.id || batch.batchId">
-                    <div class="py-2.5 first:pt-1 last:pb-0 flex items-center justify-between gap-2">
-                        <div class="min-w-0">
+                    <div class="py-2.5 first:pt-1 last:pb-0 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
+                        <div class="min-w-0 flex-1">
                             <p class="text-xs font-bold text-black truncate" x-text="batchTitle(batch)"></p>
-                            <div class="flex items-center gap-1.5 mt-0.5 text-[10.5px] text-black font-medium">
+                            <div class="flex flex-wrap items-center gap-1.5 mt-0.5 text-[10.5px] text-black font-medium">
                                 <span class="font-mono font-bold bg-white border border-slate-200 rounded px-1.5 py-0.2" x-text="batch.batchNumber"></span>
                                 <span x-text="`• Exp: ${formatDate(batch.expiryDate)}`"></span>
                             </div>
@@ -466,9 +466,9 @@
     {{-- =========================================================================
          5. 3-COLUMN BOTTOM WIDGETS (Recent Invoices, Stock Audit Feed, Reorder Alerts)
          ========================================================================= --}}
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-3.5">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
         {{-- Column 1: Recent Invoices --}}
-        <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 flex flex-col">
+        <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 flex flex-col min-w-0">
             <div class="flex items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-2 min-w-0">
                     <span class="w-6 h-6 rounded-md bg-[#1C9A58] text-white flex items-center justify-center shrink-0">
@@ -520,7 +520,7 @@
         </div>
 
         {{-- Column 2: Stock Audit Feed --}}
-        <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 flex flex-col">
+        <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 flex flex-col min-w-0">
             <div class="flex items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-2 min-w-0">
                     <span class="w-6 h-6 rounded-md bg-blue-600 text-white flex items-center justify-center shrink-0">
@@ -568,7 +568,7 @@
         </div>
 
         {{-- Column 3: Reorder Alerts --}}
-        <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 flex flex-col">
+        <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 flex flex-col min-w-0 md:col-span-2 lg:col-span-1">
             <div class="flex items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-2 min-w-0">
                     <span class="w-6 h-6 rounded-md bg-purple-600 text-white flex items-center justify-center shrink-0">

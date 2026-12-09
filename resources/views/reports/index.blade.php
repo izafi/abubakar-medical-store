@@ -62,7 +62,7 @@
          ========================================================================= --}}
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 no-print">
         {{-- 1. Gross Revenue --}}
-        <div class="px-4 py-3 rounded-xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50/55 via-white to-teal-50/35 shadow-2xs flex flex-col justify-between gap-1.5">
+        <div class="px-3 sm:px-4 py-3 rounded-xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50/55 via-white to-teal-50/35 shadow-2xs flex flex-col justify-between gap-1.5 min-w-0">
             <div class="flex items-center justify-between gap-2">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-black truncate">Gross Revenue</span>
                 <div class="w-7 h-7 rounded-lg bg-emerald-100/75 text-[#1C9A58] border border-emerald-200 flex items-center justify-center shrink-0">
@@ -78,7 +78,7 @@
         </div>
 
         {{-- 2. Invoices Audited --}}
-        <div class="px-4 py-3 rounded-xl border border-teal-200/80 bg-gradient-to-br from-teal-50/55 via-white to-emerald-50/30 shadow-2xs flex flex-col justify-between gap-1.5">
+        <div class="px-3 sm:px-4 py-3 rounded-xl border border-teal-200/80 bg-gradient-to-br from-teal-50/55 via-white to-emerald-50/30 shadow-2xs flex flex-col justify-between gap-1.5 min-w-0">
             <div class="flex items-center justify-between gap-2">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-black truncate">Invoices Audited</span>
                 <div class="w-7 h-7 rounded-lg bg-teal-100/75 text-teal-600 border border-teal-200 flex items-center justify-center shrink-0">
@@ -95,7 +95,7 @@
         </div>
 
         {{-- 3. Units Dispensed --}}
-        <div class="px-4 py-3 rounded-xl border border-blue-200/80 bg-gradient-to-br from-blue-50/55 via-white to-sky-50/35 shadow-2xs flex flex-col justify-between gap-1.5">
+        <div class="px-3 sm:px-4 py-3 rounded-xl border border-blue-200/80 bg-gradient-to-br from-blue-50/55 via-white to-sky-50/35 shadow-2xs flex flex-col justify-between gap-1.5 min-w-0">
             <div class="flex items-center justify-between gap-2">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-black truncate">Units Dispensed</span>
                 <div class="w-7 h-7 rounded-lg bg-blue-100/75 text-blue-600 border border-blue-200 flex items-center justify-center shrink-0">
@@ -112,7 +112,7 @@
         </div>
 
         {{-- 4. Audit Registry --}}
-        <div class="px-4 py-3 rounded-xl border border-purple-200/80 bg-gradient-to-br from-purple-50/55 via-white to-violet-50/35 shadow-2xs flex flex-col justify-between gap-1.5">
+        <div class="px-3 sm:px-4 py-3 rounded-xl border border-purple-200/80 bg-gradient-to-br from-purple-50/55 via-white to-violet-50/35 shadow-2xs flex flex-col justify-between gap-1.5 min-w-0">
             <div class="flex items-center justify-between gap-2">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-black truncate">Audit Registry</span>
                 <div class="w-7 h-7 rounded-lg bg-purple-100/75 text-purple-600 border border-purple-200 flex items-center justify-center shrink-0">
@@ -132,10 +132,10 @@
     {{-- =========================================================================
          3. REPORT SELECTOR, TIME FILTER, SEARCH & CATEGORY PILLS
          ========================================================================= --}}
-    <div class="bg-white rounded-xl border border-slate-200 shadow-2xs p-4 space-y-3 no-print">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+    <div class="bg-white rounded-xl border border-slate-200 shadow-2xs p-3.5 sm:p-4 space-y-3 no-print">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3">
             {{-- Select Pharmacy Report --}}
-            <div class="lg:col-span-6">
+            <div class="md:col-span-2 lg:col-span-6">
                 <label class="block text-[10px] font-bold uppercase tracking-wider text-black mb-1">Select Pharmacy Report</label>
                 <select
                     x-model="activeReportId"
@@ -227,7 +227,7 @@
     {{-- =========================================================================
          4. ACTIVE REPORT OFFICIAL AUDIT HEADER CARD
          ========================================================================= --}}
-    <div class="bg-white rounded-xl border border-slate-200 shadow-2xs px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+    <div class="bg-white rounded-xl border border-slate-200 shadow-2xs px-3.5 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div class="min-w-0">
             <div class="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-800">
                 <span class="w-1.5 h-1.5 rounded-full bg-[#1C9A58] shrink-0"></span>

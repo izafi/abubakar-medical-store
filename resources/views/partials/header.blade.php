@@ -110,7 +110,7 @@
                     x-show="showNotifications"
                     @click.outside="showNotifications = false"
                     x-transition
-                    class="fixed sm:absolute right-3 sm:right-0 top-14 sm:top-auto sm:mt-2 w-[calc(100vw-24px)] max-w-[360px] sm:w-96 bg-white rounded-2xl shadow-xl border border-gray-100 p-4 z-50"
+                    class="fixed sm:absolute right-3 sm:right-0 top-14 sm:top-auto sm:mt-2 w-[calc(100vw-24px)] max-w-[360px] sm:w-96 max-h-[calc(100dvh-76px)] flex flex-col bg-white rounded-2xl shadow-xl border border-gray-100 p-4 z-50"
                 >
                     <div class="flex items-center justify-between pb-3 border-b border-gray-100">
                         <div class="flex items-center gap-2">
@@ -227,7 +227,7 @@
                     x-show="showUserDropdown"
                     @click.outside="showUserDropdown = false"
                     x-transition
-                    class="absolute right-0 mt-2 w-72 bg-white rounded-2xl shadow-xl border border-gray-100 p-4 z-50"
+                    class="fixed sm:absolute right-3 sm:right-0 top-14 sm:top-auto sm:mt-2 w-[calc(100vw-24px)] max-w-[288px] sm:w-72 max-h-[calc(100dvh-76px)] overflow-y-auto bg-white rounded-2xl shadow-xl border border-gray-100 p-4 z-50"
                 >
                     <div class="pb-3 border-b border-gray-100">
                         <div class="flex items-center gap-3">

@@ -113,8 +113,8 @@
                         </template>
                     </select>
 
-                    {{-- View Mode Toggle (List Table vs Cards Grid - Desktop/Tablet Only) --}}
-                    <div class="hidden sm:flex items-center justify-start">
+                    {{-- View Mode Toggle (List Table vs Cards Grid) --}}
+                    <div class="col-span-2 sm:col-span-1 flex items-center justify-end sm:justify-start">
                         <div class="inline-flex items-center p-0.5 bg-slate-100 rounded-xl border border-slate-200">
                             <button
                                 type="button"
@@ -383,7 +383,7 @@
                     </div>
                 </div>
 
-                <div class="flex items-center gap-2 self-end sm:self-auto">
+                <div class="flex items-center gap-2 self-center sm:self-auto">
                     <button
                         type="button"
                         @click="fetchCatalog(pagination.page - 1)"
@@ -415,7 +415,7 @@
         <div
             x-cloak
             x-show="viewMode === 'cards' && medicines.length > 0"
-            class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"
+            class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4"
         >
             <template x-for="med in medicines" :key="'card-' + (med.medicineId || med.id)">
                 @include('counter.partials.medicine-card')
@@ -426,7 +426,7 @@
              4. RECENT COUNTER MEDICINE SALES CARD
              ========================================================================= --}}
         <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-            <div class="px-4 sm:px-5 py-3.5 border-b border-slate-100 flex items-center justify-between gap-2">
+            <div class="px-4 sm:px-5 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5">
                     <span class="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-200/80 text-[#1C9A58] flex items-center justify-center shrink-0">
                         <i data-lucide="receipt" class="w-3.5 h-3.5"></i>

@@ -15,7 +15,7 @@
 >
     <div
         @click.outside="if (!$store.quickBatchModal.open && !$store.quickAdjustModal.open && !$store.quickMedicineModal.open) {{ $closeFn }}"
-        class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-3xl max-h-[88dvh] sm:max-h-[92vh] flex flex-col overflow-hidden"
+        class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-[calc(100vw-24px)] sm:max-w-3xl max-h-[88dvh] sm:max-h-[92vh] flex flex-col overflow-hidden"
     >
         {{-- =================================================================
              1. CLEAN WHITE IDENTITY HEADER
@@ -277,7 +277,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs pt-0.5">
                     <div
                         @click="copyToClipboard({{ $medVar }}?.brand, 'Distributor')"
-                        class="flex items-center gap-2 p-2 bg-slate-50 hover:bg-slate-100 rounded-lg border border-slate-200 cursor-pointer transition-colors"
+                        class="flex items-center gap-2 p-2 bg-slate-50 hover:bg-slate-100 rounded-lg border border-slate-200 cursor-pointer transition-colors min-w-0"
                         title="Click to copy distributor"
                     >
                         <i data-lucide="truck" class="w-3.5 h-3.5 text-[#1C9A58] shrink-0"></i>
@@ -287,7 +287,7 @@
 
                     <div
                         @click="copyToClipboard({{ $medVar }}?.manufacturer, 'Manufacturer')"
-                        class="flex items-center gap-2 p-2 bg-slate-50 hover:bg-slate-100 rounded-lg border border-slate-200 cursor-pointer transition-colors"
+                        class="flex items-center gap-2 p-2 bg-slate-50 hover:bg-slate-100 rounded-lg border border-slate-200 cursor-pointer transition-colors min-w-0"
                         title="Click to copy manufacturer"
                     >
                         <i data-lucide="building-2" class="w-3.5 h-3.5 text-blue-600 shrink-0"></i>
@@ -297,7 +297,7 @@
 
                     <div
                         @click="copyToClipboard({{ $medVar }}?.formula || {{ $medVar }}?.genericName, 'Formula')"
-                        class="flex items-center gap-2 p-2 bg-slate-50 hover:bg-slate-100 rounded-lg border border-slate-200 cursor-pointer transition-colors"
+                        class="flex items-center gap-2 p-2 bg-slate-50 hover:bg-slate-100 rounded-lg border border-slate-200 cursor-pointer transition-colors min-w-0"
                         title="Click to copy chemical formula"
                     >
                         <i data-lucide="flask-conical" class="w-3.5 h-3.5 text-[#1C9A58] shrink-0"></i>

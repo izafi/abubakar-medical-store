@@ -5,21 +5,21 @@
     x-cloak
     x-show="showHistoryModal"
     @keydown.escape.window="if (showHistoryModal) closeHistoryModal()"
-    class="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/50 backdrop-blur-xs"
+    class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/50 backdrop-blur-xs"
     role="dialog"
     aria-modal="true"
 >
     <div
         @click.outside="closeHistoryModal()"
-        class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden"
+        class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-[calc(100vw-24px)] sm:max-w-5xl max-h-[88dvh] sm:max-h-[92vh] flex flex-col overflow-hidden"
     >
         {{-- Modal Header --}}
-        <div class="px-5 py-3.5 border-b border-slate-200 bg-slate-50/80 flex items-center justify-between gap-3 shrink-0">
-            <div class="flex items-center gap-2.5">
+        <div class="px-3.5 sm:px-5 py-3 sm:py-3.5 border-b border-slate-200 bg-slate-50/80 flex items-center justify-between gap-2.5 sm:gap-3 shrink-0">
+            <div class="flex items-center gap-2.5 min-w-0 flex-1">
                 <div class="w-9 h-9 rounded-xl bg-purple-100 border border-purple-200 text-purple-800 flex items-center justify-center shrink-0">
                     <i data-lucide="history" class="w-5 h-5"></i>
                 </div>
-                <div>
+                <div class="min-w-0 flex-1">
                     <h2 class="text-base font-extrabold text-black tracking-tight">Stock Movement &amp; Audit History</h2>
                     <p class="text-[11px] font-semibold text-slate-600">
                         Complete chronological audit trail of inventory additions, adjustments, sales deductions, and returns
@@ -93,7 +93,7 @@
                         <select
                             x-model="historyActionFilter"
                             @change="historyPage = 1"
-                            class="h-9 px-3 text-xs bg-slate-50 border border-slate-300 rounded-lg text-black font-bold focus:outline-none focus:border-black cursor-pointer"
+                            class="flex-1 sm:flex-initial h-9 px-3 text-xs bg-slate-50 border border-slate-300 rounded-lg text-black font-bold focus:outline-none focus:border-black cursor-pointer"
                         >
                             <option value="ALL">All Actions</option>
                             <option value="ADD">ADD (Inbound)</option>
@@ -227,7 +227,7 @@
         </div>
 
         {{-- Footer --}}
-        <div class="px-5 py-3 border-t border-slate-200 bg-slate-50 flex items-center justify-between shrink-0">
+        <div class="px-3.5 sm:px-5 py-3 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2 shrink-0">
             <div class="flex items-center gap-1.5 text-xs font-bold text-black">
                 <i data-lucide="shield-check" class="w-4 h-4 text-[#1C9A58]"></i>
                 <span>Tamper-evident verified warehouse audit trail</span>

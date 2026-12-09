@@ -157,7 +157,7 @@
 
                 {{-- Itemized Batch Table --}}
                 <div class="py-3 sm:py-4 overflow-x-auto">
-                    <table class="w-full text-left text-[11px] sm:text-xs border-collapse">
+                    <table class="w-full min-w-[460px] sm:min-w-full text-left text-[11px] sm:text-xs border-collapse">
                         <thead>
                             <tr class="border-b-2 border-[#0F3A2C] bg-slate-50 text-gray-700 uppercase text-[9.5px] sm:text-[10px] tracking-wider font-bold">
                                 <th class="py-2 px-1 sm:px-2">#</th>
