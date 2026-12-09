@@ -401,6 +401,11 @@ class BatchController extends Controller
             $actorId,
             &$wasIncremented
         ): Batch {
+            if (! $medicine->is_active && $qty > 0) {
+                $medicine->is_active = true;
+                $medicine->save();
+            }
+
             $existing = Batch::query()
                 ->where('medicine_id', $medicine->id)
                 ->where('batch_number', $batchNumber)
