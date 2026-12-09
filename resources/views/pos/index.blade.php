@@ -97,10 +97,9 @@
                         <table class="w-full min-w-[780px] lg:min-w-full text-left border-collapse">
                             <thead>
                                 <tr class="bg-slate-50 border-b border-slate-200 text-[10.5px] font-bold text-black uppercase tracking-wider">
-                                    <th class="py-2.5 pl-3.5 pr-2 w-[38%]">Product</th>
+                                    <th class="py-2.5 pl-3.5 pr-2 w-[43%]">Product</th>
                                     <th class="py-2.5 px-2 w-[13%]">Pack</th>
-                                    <th class="py-2.5 px-2 w-[7%] text-center">Pcs</th>
-                                    <th class="py-2.5 px-2 w-[13%] text-center">Qty</th>
+                                    <th class="py-2.5 px-2 w-[15%] text-center">Qty</th>
                                     <th class="py-2.5 px-2 w-[7%] text-center">Stock</th>
                                     <th class="py-2.5 px-2 w-[11%] text-right">Price</th>
                                     <th class="py-2.5 px-2 w-[8%] text-right">Amount</th>
@@ -147,19 +146,6 @@
                                             </select>
                                         </td>
 
-                                        {{-- PCS --}}
-                                        <td class="py-2.5 px-2 align-middle">
-                                            <input
-                                                type="number"
-                                                min="1"
-                                                data-pos-nav="pcs"
-                                                :data-pos-row="idx"
-                                                data-pos-col="2"
-                                                x-model.number="row.pcs"
-                                                class="w-full h-9 px-2 text-xs font-bold text-center bg-white border border-slate-200 rounded-lg text-black focus:outline-none focus:border-[#1C9A58] tabular-nums"
-                                            />
-                                        </td>
-
                                         {{-- QTY STEPPER (- [1] +) --}}
                                         <td class="py-2.5 px-2 align-middle">
                                             <div class="inline-flex items-center h-9 rounded-lg border border-slate-200 bg-white overflow-hidden w-full justify-between">
@@ -173,7 +159,7 @@
                                                     min="1"
                                                     data-pos-nav="qty"
                                                     :data-pos-row="idx"
-                                                    data-pos-col="3"
+                                                    data-pos-col="2"
                                                     x-model.number="row.qty"
                                                     @change="onQtyInput(idx)"
                                                     @keydown.enter.prevent="onRowFieldEnter(idx)"
@@ -321,7 +307,10 @@
                         {{-- Payment Method & Amount Received --}}
                         <div class="space-y-2 pt-1">
                             <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 text-xs">
-                                <span class="font-semibold text-black whitespace-nowrap" x-text="paymentReceivedLabel">Cash received</span>
+                                <span class="font-semibold text-black whitespace-nowrap">
+                                    <span x-text="paymentReceivedLabel">Cash received</span>
+                                    <span class="text-rose-600">*</span>
+                                </span>
                                 <div class="flex items-center gap-1.5 ml-auto">
                                     <input
                                         type="number"

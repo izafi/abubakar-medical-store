@@ -755,8 +755,26 @@ export function registerPosManager(Alpine) {
                 }
             });
 
+            let needsReceivedFocus = false;
+            if (validRows.length > 0 && this.billTotal > 0) {
+                const rawReceived = String(this.cashReceived ?? '').trim();
+                if (rawReceived === '' || this.numericReceived <= 0) {
+                    errs.push(`Please enter ${this.paymentReceivedLabel.toLowerCase()} before generating the sale.`);
+                    needsReceivedFocus = true;
+                } else if (this.numericReceived < this.billTotal) {
+                    errs.push(
+                        `${this.paymentReceivedLabel} (Rs. ${this.formatAmount(this.numericReceived)}) cannot be less than the bill total (Rs. ${this.formatAmount(this.billTotal)}).`
+                    );
+                    needsReceivedFocus = true;
+                }
+            }
+
             if (errs.length > 0) {
                 alert.validationError(errs, 'Cannot Complete Sale');
+                if (needsReceivedFocus) {
+                    const receivedInput = (this.$root || this.$el || document).querySelector('[data-pos-nav="received"]');
+                    setTimeout(() => this.focusNavElement(receivedInput), 100);
+                }
                 return;
             }
 
@@ -770,7 +788,7 @@ export function registerPosManager(Alpine) {
                 prescription: this.note.trim() || 'Counter dispensing',
                 paymentMethod: this.paymentMethod,
                 orderDiscount: this.computedDiscountAmount,
-                amountReceived: this.numericReceived > 0 ? this.numericReceived : this.billTotal,
+                amountReceived: this.numericReceived,
                 items: validRows.map((r) => ({
                     batchId: r.batchId,
                     batchNumber: r.batchNumber,
