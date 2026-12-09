@@ -107,26 +107,47 @@
                 </div>
             </div>
 
-            {{-- 5. Cash vs Card Count --}}
+            {{-- 5. Payment Methods Breakdown --}}
             <div class="p-3 rounded-xl border border-indigo-200/90 bg-gradient-to-br from-indigo-50/70 via-white to-purple-50/30 shadow-2xs flex flex-col justify-between gap-1.5 col-span-2 md:col-span-1">
                 <div class="flex items-center justify-between gap-1">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-950 truncate">Cash vs Card</span>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-950 truncate">Payment Methods</span>
                     <div class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-800 border border-indigo-300 flex items-center justify-center shrink-0">
                         <i data-lucide="credit-card" class="w-3.5 h-3.5"></i>
                     </div>
                 </div>
-                <div class="flex items-center gap-2 text-xs font-extrabold">
+                <div class="flex items-center flex-wrap gap-1 text-[10.5px] font-extrabold">
                     <button
                         type="button"
                         @click="paymentFilter = 'Cash'; currentPage = 1"
-                        class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900 border border-emerald-300 cursor-pointer"
+                        class="px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-900 border border-emerald-300 cursor-pointer"
                         x-text="`Cash: ${summary.paymentMethods?.cash ?? 0}`"
                     ></button>
                     <button
                         type="button"
                         @click="paymentFilter = 'Card'; currentPage = 1"
-                        class="px-2 py-0.5 rounded-md bg-blue-100 text-blue-900 border border-blue-300 cursor-pointer"
+                        class="px-1.5 py-0.5 rounded-md bg-blue-100 text-blue-900 border border-blue-300 cursor-pointer"
                         x-text="`Card: ${summary.paymentMethods?.card ?? 0}`"
+                    ></button>
+                    <button
+                        type="button"
+                        @click="paymentFilter = 'EasyPaisa'; currentPage = 1"
+                        class="px-1.5 py-0.5 rounded-md bg-teal-100 text-teal-900 border border-teal-300 cursor-pointer"
+                        x-text="`EP: ${summary.paymentMethods?.easypaisa ?? 0}`"
+                        title="EasyPaisa"
+                    ></button>
+                    <button
+                        type="button"
+                        @click="paymentFilter = 'JazzCash'; currentPage = 1"
+                        class="px-1.5 py-0.5 rounded-md bg-rose-100 text-rose-900 border border-rose-300 cursor-pointer"
+                        x-text="`JC: ${summary.paymentMethods?.jazzcash ?? 0}`"
+                        title="JazzCash"
+                    ></button>
+                    <button
+                        type="button"
+                        @click="paymentFilter = 'Bank Transfer'; currentPage = 1"
+                        class="px-1.5 py-0.5 rounded-md bg-indigo-100 text-indigo-900 border border-indigo-300 cursor-pointer"
+                        x-text="`Bank: ${summary.paymentMethods?.bankTransfer ?? 0}`"
+                        title="Bank Transfer"
                     ></button>
                 </div>
             </div>
@@ -248,6 +269,30 @@
                         class="px-2.5 py-0.5 rounded-md text-[11px] font-bold border cursor-pointer"
                     >
                         Card Payments
+                    </button>
+                    <button
+                        type="button"
+                        @click="paymentFilter = 'EasyPaisa'; currentPage = 1"
+                        :class="paymentFilter === 'EasyPaisa' ? 'bg-black text-white border-black' : 'bg-slate-50 text-black border-slate-300 hover:bg-slate-100'"
+                        class="px-2.5 py-0.5 rounded-md text-[11px] font-bold border cursor-pointer"
+                    >
+                        EasyPaisa
+                    </button>
+                    <button
+                        type="button"
+                        @click="paymentFilter = 'JazzCash'; currentPage = 1"
+                        :class="paymentFilter === 'JazzCash' ? 'bg-black text-white border-black' : 'bg-slate-50 text-black border-slate-300 hover:bg-slate-100'"
+                        class="px-2.5 py-0.5 rounded-md text-[11px] font-bold border cursor-pointer"
+                    >
+                        JazzCash
+                    </button>
+                    <button
+                        type="button"
+                        @click="paymentFilter = 'Bank Transfer'; currentPage = 1"
+                        :class="paymentFilter === 'Bank Transfer' ? 'bg-black text-white border-black' : 'bg-slate-50 text-black border-slate-300 hover:bg-slate-100'"
+                        class="px-2.5 py-0.5 rounded-md text-[11px] font-bold border cursor-pointer"
+                    >
+                        Bank Transfer
                     </button>
                 </div>
 
