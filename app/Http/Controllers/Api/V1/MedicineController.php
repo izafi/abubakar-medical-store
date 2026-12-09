@@ -260,10 +260,10 @@ class MedicineController extends Controller
         $minStockAlert = $request->input('minStockAlert') ?? $request->input('min_stock_alert') ?? 15;
         $customCode = trim((string) ($request->input('medicineId') ?? $request->input('medicine_id') ?? ''));
 
-        if ($name === '' || $genericName === '' || $strength === '') {
+        if ($name === '') {
             return ApiResponse::error(
-                'Name, genericName, and strength are required fields.',
-                ['Missing required medicine fields'],
+                'Medicine name is required.',
+                ['Missing required medicine name'],
                 400
             );
         }

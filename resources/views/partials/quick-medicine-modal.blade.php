@@ -136,8 +136,7 @@
                 <div>
                     <label class="flex items-center gap-1 text-xs font-bold text-black mb-1">
                         <i data-lucide="flask-conical" class="w-3 h-3 text-[#1C9A58] shrink-0"></i>
-                        <span>Generic Formulation (INN Active Substance)</span>
-                        <span class="text-rose-600">*</span>
+                        <span>Generic Name (Optional)</span>
                     </label>
                     <input
                         type="text"
@@ -199,8 +198,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
                         <label class="flex items-center gap-1 text-xs font-bold text-black mb-1">
-                            <span>Dosage Strength</span>
-                            <span class="text-rose-600">*</span>
+                            <span>Strength / Potency (Optional)</span>
                         </label>
                         <input
                             type="text"

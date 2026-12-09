@@ -91,8 +91,7 @@
                     {{-- Generic Name --}}
                     <div>
                         <label class="flex items-center gap-1 text-[11px] font-bold text-black mb-1">
-                            <span>Generic Name</span>
-                            <span class="text-rose-600">*</span>
+                            <span>Generic Name (Optional)</span>
                         </label>
                         <input
                             type="text"
@@ -149,8 +148,7 @@
                     {{-- Strength / Potency --}}
                     <div>
                         <label class="flex items-center gap-1 text-[11px] font-bold text-black mb-1">
-                            <span>Strength / Potency</span>
-                            <span class="text-rose-600">*</span>
+                            <span>Strength / Potency (Optional)</span>
                         </label>
                         <input
                             type="text"

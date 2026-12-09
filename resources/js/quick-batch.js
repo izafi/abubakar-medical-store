@@ -464,12 +464,6 @@ export function registerQuickMedicineModalStore(Alpine) {
             if (!String(this.form.name || '').trim()) {
                 errs.name = 'Product name is required.';
             }
-            if (!String(this.form.genericName || '').trim()) {
-                errs.genericName = 'Generic formulation is required.';
-            }
-            if (!String(this.form.strength || '').trim()) {
-                errs.strength = 'Dosage strength is required.';
-            }
             if (!String(this.form.category || '').trim()) {
                 errs.category = 'Therapeutic category is required.';
             }

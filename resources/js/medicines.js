@@ -416,12 +416,6 @@ export function registerMedicinesManager(Alpine) {
             if (!this.formData.name || this.formData.name.trim() === '') {
                 errs.name = 'Medicine / brand name is required.';
             }
-            if (!this.formData.genericName || this.formData.genericName.trim() === '') {
-                errs.genericName = 'Generic name is required.';
-            }
-            if (!this.formData.strength || this.formData.strength.trim() === '') {
-                errs.strength = 'Potency / strength (e.g., 500mg) is required.';
-            }
 
             const resolvedCategory = this.isCustomCategory
                 ? (this.formData.customCategory || '').trim()
