@@ -1,0 +1,40 @@
+{
+  "_rolldown-runtime-BLXQ4ufn.js": {
+    "file": "assets/rolldown-runtime-BLXQ4ufn.js",
+    "name": "rolldown-runtime"
+  },
+  "_vendor-lucide-BhcH2Vjm.js": {
+    "file": "assets/vendor-lucide-BhcH2Vjm.js",
+    "name": "vendor-lucide",
+    "imports": [
+      "_rolldown-runtime-BLXQ4ufn.js"
+    ]
+  },
+  "_vendor-ui-D6Z6of9Q.js": {
+    "file": "assets/vendor-ui-D6Z6of9Q.js",
+    "name": "vendor-ui",
+    "imports": [
+      "_rolldown-runtime-BLXQ4ufn.js"
+    ]
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-Ctm9M3KI.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-CiLQSUsd.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "imports": [
+      "_rolldown-runtime-BLXQ4ufn.js",
+      "_vendor-ui-D6Z6of9Q.js",
+      "_vendor-lucide-BhcH2Vjm.js"
+    ]
+  }
+}
