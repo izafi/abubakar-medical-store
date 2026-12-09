@@ -88,15 +88,13 @@
                             : (batch.status === 'Near Expiry' ? 'bg-amber-50/25 hover:bg-amber-50/50' : 'hover:bg-slate-50/80')"
                         class="transition-colors"
                     >
-                        {{-- 1. MEDICINE (Name + Strength / Code • Category) --}}
+                        {{-- 1. MEDICINE (Name + Strength only for compact screen fit) --}}
                         <td class="py-2.5 pl-3 pr-1.5 xl:pl-4 xl:pr-2.5 align-middle">
-                            <div class="min-w-0 max-w-[160px] xl:max-w-[205px]">
-                                <div class="font-bold text-black text-xs xl:text-[12.5px] leading-tight truncate" x-text="batchMedicineHeading(batch)"></div>
-                                <div
-                                    class="text-[10px] xl:text-[10.5px] font-medium text-black mt-0.5 truncate"
-                                    x-text="`${batch.medicineCode || batch.medicineId} • ${batch.category || 'General'}`"
-                                ></div>
-                            </div>
+                            <div
+                                class="font-bold text-black text-xs xl:text-[12.5px] leading-tight truncate max-w-[130px] xl:max-w-[175px]"
+                                :title="batchMedicineHeading(batch)"
+                                x-text="batchMedicineHeading(batch)"
+                            ></div>
                         </td>
 
                         {{-- 2. BATCH --}}
