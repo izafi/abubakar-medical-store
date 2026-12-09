@@ -2,14 +2,23 @@ import apiClient, { formatters, alert } from './api';
 
 export function registerPosCartStore(Alpine) {
     let syncTimer = null;
+    let resolveReady = null;
+    const readyPromise = new Promise((resolve) => {
+        resolveReady = resolve;
+    });
 
     Alpine.store('posCart', {
         items: [],
         hydrated: false,
 
+        whenReady() {
+            return this.hydrated ? Promise.resolve(this.items) : readyPromise;
+        },
+
         async init() {
             if (!window.ABM_CONFIG?.isAuthenticated) {
                 this.hydrated = true;
+                resolveReady?.(this.items);
                 return;
             }
             try {
@@ -22,16 +31,23 @@ export function registerPosCartStore(Alpine) {
                 // Keep empty cart if session is not active
             } finally {
                 this.hydrated = true;
+                resolveReady?.(this.items);
+                window.dispatchEvent(new CustomEvent('abm:pos-cart-hydrated', { detail: { items: this.items } }));
             }
         },
 
-        save() {
+        save(immediate = false) {
             if (!window.ABM_CONFIG?.isAuthenticated) return;
             clearTimeout(syncTimer);
             const snapshot = this.items.map((item) => ({ ...item }));
-            syncTimer = setTimeout(() => {
+            const persist = () => {
                 apiClient.put('/pos/cart', { items: snapshot }).catch(() => {});
-            }, 120);
+            };
+            if (immediate) {
+                persist();
+            } else {
+                syncTimer = setTimeout(persist, 120);
+            }
         },
 
         get totalItems() {
@@ -97,7 +113,7 @@ export function registerPosCartStore(Alpine) {
                 });
             }
 
-            this.save();
+            this.save(true);
         },
 
         clear() {

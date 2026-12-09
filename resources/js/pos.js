@@ -102,8 +102,22 @@ export function registerPosManager(Alpine) {
         cashReceived: '',
         isSaving: false,
 
-        init() {
-            this.hydrateRowsFromCart();
+        async init() {
+            const store = Alpine.store('posCart');
+            if (store?.hydrated) {
+                this.hydrateRowsFromCart();
+            } else if (store?.whenReady) {
+                await store.whenReady();
+                if (this.filledRows.length === 0) {
+                    this.hydrateRowsFromCart();
+                }
+            }
+
+            window.addEventListener('abm:pos-cart-hydrated', () => {
+                if (this.filledRows.length === 0) {
+                    this.hydrateRowsFromCart();
+                }
+            });
             window.addEventListener('resize', () => this.repositionDropdown(), { passive: true });
             window.addEventListener('scroll', () => this.repositionDropdown(), true);
             this.$nextTick(() => {
