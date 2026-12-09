@@ -42,7 +42,12 @@
              ========================================================================= --}}
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-2.5">
             {{-- Total Medicines --}}
-            <div class="bg-gradient-to-br from-emerald-50 via-white to-teal-50/80 rounded-xl border border-emerald-200 px-3 py-2 shadow-xs flex items-center justify-between gap-2">
+            <button
+                type="button"
+                @click="toggleStockFilter('all')"
+                :class="stockFilter === 'all' ? 'border-emerald-400 ring-2 ring-emerald-200/80' : 'border-emerald-200 hover:border-emerald-300'"
+                class="w-full text-left bg-gradient-to-br from-emerald-50 via-white to-teal-50/80 rounded-xl border px-3 py-2 shadow-xs flex items-center justify-between gap-2 transition-all cursor-pointer"
+            >
                 <div class="min-w-0">
                     <p class="text-[10px] font-bold text-emerald-800 uppercase tracking-wider truncate">Total Medicines</p>
                     <p class="text-base sm:text-lg font-extrabold text-black leading-tight tabular-nums" x-text="medicines.length">{{ count($medicines) }}</p>
@@ -50,10 +55,15 @@
                 <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#1C9A58] text-white shadow-xs flex items-center justify-center shrink-0">
                     <i data-lucide="pill" class="w-4 h-4 text-white"></i>
                 </div>
-            </div>
+            </button>
 
             {{-- Out of Stock --}}
-            <div class="bg-gradient-to-br from-rose-50 via-white to-red-50/80 rounded-xl border border-rose-200 px-3 py-2 shadow-xs flex items-center justify-between gap-2">
+            <button
+                type="button"
+                @click="toggleStockFilter('out_of_stock')"
+                :class="stockFilter === 'out_of_stock' ? 'border-rose-400 ring-2 ring-rose-200/80' : 'border-rose-200 hover:border-rose-300'"
+                class="w-full text-left bg-gradient-to-br from-rose-50 via-white to-red-50/80 rounded-xl border px-3 py-2 shadow-xs flex items-center justify-between gap-2 transition-all cursor-pointer"
+            >
                 <div class="min-w-0">
                     <p class="text-[10px] font-bold text-rose-800 uppercase tracking-wider truncate">Out of Stock</p>
                     <p
@@ -65,12 +75,17 @@
                 <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-rose-500 text-white shadow-xs flex items-center justify-center shrink-0">
                     <i data-lucide="package-x" class="w-4 h-4 text-white"></i>
                 </div>
-            </div>
+            </button>
 
-            {{-- Expired Stock --}}
-            <div class="bg-gradient-to-br from-amber-50 via-white to-orange-50/80 rounded-xl border border-amber-200 px-3 py-2 shadow-xs flex items-center justify-between gap-2">
+            {{-- Expired / Near Expiry --}}
+            <button
+                type="button"
+                @click="toggleStockFilter('expiring_or_expired')"
+                :class="stockFilter === 'expiring_or_expired' ? 'border-amber-400 ring-2 ring-amber-200/80' : 'border-amber-200 hover:border-amber-300'"
+                class="w-full text-left bg-gradient-to-br from-amber-50 via-white to-orange-50/80 rounded-xl border px-3 py-2 shadow-xs flex items-center justify-between gap-2 transition-all cursor-pointer"
+            >
                 <div class="min-w-0">
-                    <p class="text-[10px] font-bold text-amber-800 uppercase tracking-wider truncate">Expired Stock</p>
+                    <p class="text-[10px] font-bold text-amber-800 uppercase tracking-wider truncate">Expired / Near Expiry</p>
                     <p
                         class="text-base sm:text-lg font-extrabold leading-tight tabular-nums"
                         :class="expiredCount > 0 ? 'text-amber-700' : 'text-black'"
@@ -80,7 +95,7 @@
                 <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-amber-500 text-white shadow-xs flex items-center justify-center shrink-0">
                     <i data-lucide="alert-triangle" class="w-4 h-4 text-white"></i>
                 </div>
-            </div>
+            </button>
         </div>
 
         {{-- =========================================================================
@@ -189,6 +204,13 @@
                         <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-50 text-purple-700 border border-purple-200">
                             <span>Type:</span>
                             <span x-text="selectedType"></span>
+                        </span>
+                    </template>
+
+                    <template x-if="stockFilter !== 'all'">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                            <span>Status:</span>
+                            <span x-text="stockFilter === 'out_of_stock' ? 'Out of Stock' : 'Expired / Near Expiry'"></span>
                         </span>
                     </template>
 

@@ -45,6 +45,7 @@ export function registerMedicinesManager(Alpine) {
         searchQuery: '',
         selectedCategory: 'All',
         selectedType: 'All',
+        stockFilter: 'all', // 'all' | 'out_of_stock' | 'expiring_or_expired'
         viewMode: 'table',
         sortBy: 'name',
         sortOrder: 'asc',
@@ -92,27 +93,56 @@ export function registerMedicinesManager(Alpine) {
             return (
                 this.searchQuery.trim() !== '' ||
                 this.selectedCategory !== 'All' ||
-                this.selectedType !== 'All'
+                this.selectedType !== 'All' ||
+                this.stockFilter !== 'all'
             );
         },
 
+        isMedicineOutOfStock(m) {
+            return this.detailStockQty(m) <= 0;
+        },
+
+        isMedicineExpiringOrExpired(m) {
+            const batches = this.detailBatches(m);
+            if (batches.length === 0) return false;
+            return batches.some((b) => {
+                const days = this.batchDaysLeft(b);
+                if (days < 0) return true;
+                const qty = Number(b.availableQuantity ?? b.quantity ?? 0);
+                return qty > 0 && days <= this.nearExpiryDays;
+            });
+        },
+
         get outOfStockCount() {
-            return this.medicines.filter((m) => (Number(m.availableStock) || 0) <= 0).length;
+            return this.medicines.filter((m) => this.isMedicineOutOfStock(m)).length;
         },
 
         get expiredCount() {
-            return this.medicines.filter((m) => {
-                if (!Array.isArray(m.batches) || m.batches.length === 0) return false;
-                return m.batches.some((b) => formatters.getDaysUntilExpiry(b.expiryDate || b.expiry_date) < 0);
-            }).length;
+            return this.medicines.filter((m) => this.isMedicineExpiringOrExpired(m)).length;
+        },
+
+        toggleStockFilter(filterKey) {
+            if (filterKey === 'all') {
+                this.stockFilter = 'all';
+            } else {
+                this.stockFilter = this.stockFilter === filterKey ? 'all' : filterKey;
+            }
+            this.currentPage = 1;
         },
 
         get filteredMedicines() {
             const q = this.searchQuery.trim().toLowerCase();
             const cat = this.selectedCategory;
             const type = this.selectedType;
+            const st = this.stockFilter;
 
             const list = this.medicines.filter((med) => {
+                if (st === 'out_of_stock' && !this.isMedicineOutOfStock(med)) {
+                    return false;
+                }
+                if (st === 'expiring_or_expired' && !this.isMedicineExpiringOrExpired(med)) {
+                    return false;
+                }
                 if (cat !== 'All' && (med.category || '').toLowerCase() !== cat.toLowerCase()) {
                     return false;
                 }
@@ -191,6 +221,7 @@ export function registerMedicinesManager(Alpine) {
             this.searchQuery = '';
             this.selectedCategory = 'All';
             this.selectedType = 'All';
+            this.stockFilter = 'all';
             this.currentPage = 1;
         },
 
