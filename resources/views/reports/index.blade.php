@@ -256,7 +256,7 @@
          ========================================================================= --}}
     <div x-show="loading" x-cloak class="bg-white rounded-xl border border-slate-200 p-10 text-center text-black">
         <div class="w-7 h-7 border-2 border-[#1C9A58] border-t-transparent rounded-full animate-spin mx-auto mb-2.5"></div>
-        <p class="text-xs font-bold">Calculating real-time MySQL audit report...</p>
+        <p class="text-xs font-bold">Calculating real-time audit report...</p>
     </div>
 
     {{-- =========================================================================

@@ -578,7 +578,7 @@
                 <div class="p-3 sm:px-5 sm:py-3.5 bg-slate-50 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
                     <div class="flex items-center gap-2 text-xs font-bold text-black">
                         <i data-lucide="shield-check" class="w-4 h-4 text-emerald-700 shrink-0"></i>
-                        <span>Role-based access control with live MySQL session enforcement</span>
+                        <span>Role-based access control with live session enforcement</span>
                     </div>
                     <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
                         <button

@@ -527,48 +527,48 @@
             <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-3.5">
                 <div class="flex items-center gap-2 pb-2.5 border-b border-slate-200">
                     <div class="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0">
-                        <i data-lucide="server" class="w-3.5 h-3.5 text-[#1C9A58]"></i>
+                        <i data-lucide="activity" class="w-3.5 h-3.5 text-[#1C9A58]"></i>
                     </div>
                     <div>
-                        <h2 class="text-sm font-bold text-black">Infrastructure &amp; Backend Health</h2>
+                        <h2 class="text-sm font-bold text-black">System Health &amp; Operations</h2>
                         <p class="text-xs text-slate-500 font-semibold mt-0.5">
-                            Live connection parameters to Laravel REST API and XAMPP MySQL engine
+                            Live status of your pharmacy store operations, storage, and real-time alerts
                         </p>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3">
                     <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60 min-w-0">
-                        <div class="text-[11px] font-bold text-black uppercase tracking-wider">API SERVICE</div>
+                        <div class="text-[11px] font-bold text-black uppercase tracking-wider">STORE STATUS</div>
                         <div class="text-xs sm:text-sm font-bold text-black mt-1 flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-[#1C9A58]"></span>
-                            <span>Active / Connected</span>
+                            <span class="w-2 h-2 rounded-full bg-[#1C9A58] shrink-0"></span>
+                            <span>Online &amp; Active</span>
                         </div>
-                        <div class="text-[10px] text-slate-500 font-mono mt-0.5">/api/v1</div>
+                        <div class="text-[10px] text-slate-500 mt-0.5 truncate">All stations synced</div>
                     </div>
 
-                    <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60">
-                        <div class="text-[11px] font-bold text-black uppercase tracking-wider">DATABASE ENGINE</div>
+                    <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60 min-w-0">
+                        <div class="text-[11px] font-bold text-black uppercase tracking-wider">DATA STORAGE</div>
                         <div class="text-xs sm:text-sm font-bold text-black mt-1 flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-[#1C9A58]"></span>
-                            <span>MySQL (InnoDB)</span>
+                            <span class="w-2 h-2 rounded-full bg-[#1C9A58] shrink-0"></span>
+                            <span>Connected</span>
                         </div>
-                        <div class="text-[10px] text-slate-500 font-mono mt-0.5 truncate" x-text="dbInfo.database || 'abubakar_medical_store'"></div>
+                        <div class="text-[10px] text-slate-500 mt-0.5 truncate">Secure store records</div>
                     </div>
 
-                    <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60">
-                        <div class="text-[11px] font-bold text-black uppercase tracking-wider">STORAGE POLICY</div>
+                    <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60 min-w-0">
+                        <div class="text-[11px] font-bold text-black uppercase tracking-wider">STOCK MONITORING</div>
                         <div class="text-xs sm:text-sm font-bold text-black mt-1 flex items-center gap-1.5">
-                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-[#1C9A58]"></i>
-                            <span>Pure MySQL ACID</span>
+                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-[#1C9A58] shrink-0"></i>
+                            <span>Live Tracking</span>
                         </div>
-                        <div class="text-[10px] text-slate-500 mt-0.5">Zero SQLite / Zero Mock</div>
+                        <div class="text-[10px] text-slate-500 mt-0.5 truncate">Low stock &amp; expiry alerts</div>
                     </div>
 
-                    <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60">
-                        <div class="text-[11px] font-bold text-black uppercase tracking-wider">SYSTEM VERSION</div>
-                        <div class="text-xs sm:text-sm font-bold text-black mt-1">Laravel {{ app()->version() }}</div>
-                        <div class="text-[10px] text-slate-500 mt-0.5" x-text="dbInfo.version || 'Pharmacy Suite'"></div>
+                    <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60 min-w-0">
+                        <div class="text-[11px] font-bold text-black uppercase tracking-wider">PHARMACY SUITE</div>
+                        <div class="text-xs sm:text-sm font-bold text-black mt-1 truncate" x-text="formData.branchName || 'Main Branch'">Main Branch</div>
+                        <div class="text-[10px] text-slate-500 mt-0.5 truncate">Active production edition</div>
                     </div>
                 </div>
             </div>
@@ -594,16 +594,16 @@
                         class="w-full sm:w-auto justify-center px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-black text-xs font-bold shadow-2xs transition-colors flex items-center gap-1.5 cursor-pointer"
                     >
                         <i data-lucide="download" class="w-3.5 h-3.5 text-black"></i>
-                        <span>Export Configuration (JSON)</span>
+                        <span>Export Store Settings</span>
                     </button>
 
                     <button
                         type="button"
-                        @click="window.location.reload()"
+                        @click="refreshSystemState()"
                         class="w-full sm:w-auto justify-center px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-black text-xs font-bold shadow-2xs transition-colors flex items-center gap-1.5 cursor-pointer"
                     >
                         <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-black"></i>
-                        <span>Reload Application State</span>
+                        <span>Refresh System Data</span>
                     </button>
                 </div>
             </div>
@@ -628,7 +628,7 @@
                             Reset Catalog, Inventory Batches &amp; Sales History
                         </div>
                         <div class="text-[11px] text-rose-800 font-medium mt-0.5 leading-relaxed">
-                            Safely clears medicines, batches, stock histories, sales, and invoices in MySQL while preserving staff accounts, permissions, and store settings.
+                            Safely clears medicines, batches, stock histories, sales, and invoices while preserving staff accounts, permissions, and store settings.
                         </div>
                     </div>
 

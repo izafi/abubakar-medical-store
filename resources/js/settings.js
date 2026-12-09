@@ -45,7 +45,7 @@ export function registerSettingsManager(Alpine) {
             { id: 'profile', label: 'Store Profile', icon: 'store' },
             { id: 'inventory', label: 'Inventory & Alerts', icon: 'sliders' },
             { id: 'security', label: 'Security & Access', icon: 'shield-check' },
-            { id: 'system', label: 'System & Database', icon: 'database' },
+            { id: 'system', label: 'System & Maintenance', icon: 'settings' },
         ],
 
         switchTab(tabId) {
@@ -146,7 +146,7 @@ export function registerSettingsManager(Alpine) {
                 window.dispatchEvent(new CustomEvent('abm:inventory-changed'));
                 window.abmAlert.success(
                     'Settings Saved',
-                    'Store profile and inventory thresholds have been saved to MySQL and applied across the workspace.'
+                    'Store profile and inventory thresholds have been saved and applied across the workspace.'
                 );
             } catch (err) {
                 window.abmAlert.error('Failed to Save', err?.data?.message || err?.message || 'Could not update settings.');
@@ -176,7 +176,7 @@ export function registerSettingsManager(Alpine) {
                 });
                 this.applyUpdatedSettings(res?.data);
                 this.markSaved();
-                window.abmAlert.success('Store Profile Updated', 'Branding, license, and currency details saved to MySQL.');
+                window.abmAlert.success('Store Profile Updated', 'Branding, license, and currency details have been saved.');
             } catch (err) {
                 window.abmAlert.error('Update Failed', err?.data?.message || err?.message || 'Could not update store profile.');
             } finally {
@@ -239,7 +239,7 @@ export function registerSettingsManager(Alpine) {
 
         exportConfig() {
             const payload = {
-                system: 'Abu Bakar Medical Store - Pharmacy Inventory System (Laravel + MySQL)',
+                system: `${this.formData.storeName || 'Abu Bakar Medical Store'} - Pharmacy Inventory System`,
                 exportedAt: new Date().toISOString(),
                 settings: this.formData,
                 policies: this.policies,
@@ -248,16 +248,32 @@ export function registerSettingsManager(Alpine) {
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `system-settings-${new Date().toISOString().split('T')[0]}.json`;
+            a.download = `store-settings-${new Date().toISOString().split('T')[0]}.json`;
             a.click();
             URL.revokeObjectURL(url);
-            window.abmAlert.toast('Configuration JSON exported!', 'success');
+            window.abmAlert.toast('Store settings backup exported!', 'success');
+        },
+
+        async refreshSystemState() {
+            try {
+                this.isSaving = true;
+                const res = await window.apiClient.get('/settings');
+                if (res?.data) {
+                    this.applyUpdatedSettings(res.data);
+                }
+                window.dispatchEvent(new CustomEvent('abm:inventory-changed'));
+                window.abmAlert.toast('System data refreshed successfully!', 'success');
+            } catch {
+                window.location.reload();
+            } finally {
+                this.isSaving = false;
+            }
         },
 
         async resetSystemData() {
             const confirmed = await window.abmAlert.confirm({
                 title: 'Reset Pharmacy Catalog & Sales Data?',
-                text: 'This will permanently clear medicines, stock batches, stock history, sales, and invoices in MySQL while keeping your staff accounts, permissions, and store settings intact.',
+                text: 'This will permanently clear medicines, stock batches, stock history, sales, and invoices while keeping your staff accounts, permissions, and store settings intact.',
                 confirmButtonText: 'Yes, Reset Data',
                 cancelButtonText: 'Cancel',
                 isDanger: true,
@@ -267,6 +283,7 @@ export function registerSettingsManager(Alpine) {
             try {
                 this.isSaving = true;
                 const res = await window.apiClient.post('/settings/reset-demo-data');
+                window.dispatchEvent(new CustomEvent('abm:inventory-changed'));
                 window.abmAlert.success(
                     'Reset Complete',
                     res?.message || 'Pharmacy catalog and sales records have been cleared cleanly.'
