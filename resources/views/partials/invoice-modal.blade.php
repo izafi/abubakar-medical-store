@@ -227,8 +227,15 @@
                     </div>
                 </div>
 
+                {{-- Urdu Return Policy Terms (A4) --}}
+                <div dir="rtl" lang="ur" class="mt-4 pt-3 border-t border-dashed border-gray-300 text-right text-xs leading-relaxed text-gray-800 space-y-0.5 font-sans">
+                    <p>1- ادویات کی واپسی سات یوم کے اندر ہوگی۔</p>
+                    <p>2- فریج آئٹم واپسی / تبدیل نہیں ہوں گے۔</p>
+                    <p>3- سرجیکل آئٹم واپسی / تبدیل نہیں ہوں گے۔</p>
+                </div>
+
                 {{-- Signatures --}}
-                <div class="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-gray-200 grid grid-cols-2 gap-4 sm:gap-8 text-[10.5px] sm:text-[11px] text-gray-600">
+                <div class="mt-5 sm:mt-6 pt-4 sm:pt-5 border-t border-gray-200 grid grid-cols-2 gap-4 sm:gap-8 text-[10.5px] sm:text-[11px] text-gray-600">
                     <div>
                         <div class="border-b border-gray-400 w-full max-w-[140px] sm:w-40 mb-1"></div>
                         <span>Customer's Signature</span>
@@ -307,7 +314,14 @@
                     </div>
                 </div>
 
-                <div class="mt-3 pt-2 border-t border-dashed border-gray-400 text-center text-[9px] text-gray-600">
+                {{-- Urdu Return Policy Terms (80mm Thermal) --}}
+                <div dir="rtl" lang="ur" class="mt-2.5 pt-2 border-t border-dashed border-gray-400 text-right text-[10.5px] leading-relaxed text-gray-900 space-y-0.5 font-sans">
+                    <p>1- ادویات کی واپسی سات یوم کے اندر ہوگی۔</p>
+                    <p>2- فریج آئٹم واپسی / تبدیل نہیں ہوں گے۔</p>
+                    <p>3- سرجیکل آئٹم واپسی / تبدیل نہیں ہوں گے۔</p>
+                </div>
+
+                <div class="mt-2.5 pt-2 border-t border-dashed border-gray-400 text-center text-[9px] text-gray-600">
                     Thank you for visiting! Get well soon.
                 </div>
             </div>
