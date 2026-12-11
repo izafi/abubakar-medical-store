@@ -25,7 +25,7 @@
                     </label>
                     <input
                         type="text"
-                        value="{{ $storeSettings->store_name ?? 'Abu Bakar Medical Store' }}"
+                        value="{{ $storeSettings->store_name ?? 'Abubakar Medical Store' }}"
                         readonly
                         class="w-full h-9 px-3 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl text-black cursor-default focus:outline-none"
                     />

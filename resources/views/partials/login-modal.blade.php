@@ -156,11 +156,11 @@
             @endif
 
             <div class="w-12 h-12 rounded-xl bg-white p-1.5 mx-auto flex items-center justify-center shadow-md shadow-emerald-950/40 mb-2 ring-1 ring-emerald-300/40 overflow-hidden">
-                <img src="{{ asset('images/logo-mark.png') }}" alt="{{ $storeSettings->store_name ?? 'Abu Bakar Medical Store' }}" class="w-full h-full object-contain">
+                <img src="{{ asset('images/logo-mark.png') }}?v=3" alt="{{ $storeSettings->store_name ?? 'Abubakar Medical Store' }}" class="w-full h-full object-contain">
             </div>
 
             <h2 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight">
-                {{ $storeSettings->store_name ?? 'Abu Bakar Medical Store' }}
+                {{ $storeSettings->store_name ?? 'Abubakar Medical Store' }}
             </h2>
             <p class="text-[10px] text-[#A3D9BE] font-bold tracking-wider uppercase mt-0.5">
                 {{ $storeSettings->tagline ?? 'PHARMACY INVENTORY SYSTEM' }}

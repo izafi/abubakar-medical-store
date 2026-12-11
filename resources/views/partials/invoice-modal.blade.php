@@ -90,11 +90,11 @@
                     <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
                         <div class="flex items-start gap-3">
                             <div class="w-12 h-12 rounded-xl bg-white p-1 flex items-center justify-center shrink-0 border border-[#0F3A2C]/20 overflow-hidden">
-                                <img src="{{ asset('images/logo-mark.png') }}" alt="{{ $storeSettings->store_name ?? 'Abu Bakar Medical Store' }}" class="w-full h-full object-contain">
+                                <img src="{{ asset('images/logo-mark.png') }}?v=3" alt="{{ $storeSettings->store_name ?? 'Abubakar Medical Store' }}" class="w-full h-full object-contain">
                             </div>
                             <div>
                                 <h1 class="text-xl sm:text-2xl font-black text-[#0F3A2C] tracking-tight uppercase leading-tight">
-                                    {{ $storeSettings->store_name ?? 'Abu Bakar Medical Store' }}
+                                    {{ $storeSettings->store_name ?? 'Abubakar Medical Store' }}
                                 </h1>
                                 <p class="text-[11px] font-bold uppercase tracking-wider text-[#1C9A58]">
                                     {{ $storeSettings->tagline ?? 'PHARMACY INVENTORY SYSTEM' }}
@@ -145,8 +145,8 @@
 
                     <div class="space-y-1 sm:text-right">
                         <div>
-                            <span class="font-semibold text-gray-600">Dispensed By:</span>
-                            <strong class="text-gray-900 ml-1" x-text="$store.invoiceModal.invoice?.employeeName || 'Staff Pharmacist'"></strong>
+                            <span class="font-semibold text-gray-600">Salesman:</span>
+                            <strong class="text-gray-900 ml-1" x-text="$store.invoiceModal.invoice?.employeeName || 'Salesman'"></strong>
                         </div>
                         <div>
                             <span class="font-semibold text-gray-600">Payment Mode:</span>
@@ -256,8 +256,8 @@
                 class="printable-invoice-container format-thermal p-4 bg-white text-gray-900 font-mono text-[11px] max-w-sm mx-auto"
             >
                 <div class="text-center pb-2">
-                    <img src="{{ asset('images/logo-mark.png') }}" alt="Logo" class="w-10 h-10 mx-auto mb-1 object-contain">
-                    <h2 class="text-base font-black uppercase">{{ $storeSettings->store_name ?? 'Abu Bakar Medical Store' }}</h2>
+                    <img src="{{ asset('images/logo-mark.png') }}?v=3" alt="{{ $storeSettings->store_name ?? 'Abubakar Medical Store' }}" class="w-12 h-12 mx-auto mb-1 object-contain">
+                    <h2 class="text-base font-black uppercase">{{ $storeSettings->store_name ?? 'Abubakar Medical Store' }}</h2>
                     <p class="text-[10px] font-semibold">{{ $storeSettings->tagline ?? 'PHARMACY INVENTORY SYSTEM' }}</p>
                     <p class="text-[9px] text-gray-600">{{ $storeSettings->address ?? 'Main Bazar, Medical Market, Pakistan' }}</p>
                     <p class="text-[9px] text-gray-600">Ph: {{ $storeSettings->phone ?? '+92 300 1234567' }} | Lic: {{ $storeSettings->license_number ?? 'PB-LHR-2026-99042' }}</p>
@@ -269,7 +269,7 @@
                     <div class="flex justify-between"><span>INVOICE:</span><strong x-text="$store.invoiceModal.invoice?.invoiceNumber"></strong></div>
                     <div class="flex justify-between"><span>DATE:</span><span x-text="$store.invoiceModal.formatDateTime($store.invoiceModal.invoice?.date || $store.invoiceModal.invoice?.invoiceDate || $store.invoiceModal.invoice?.saleDateTime)"></span></div>
                     <div class="flex justify-between"><span>PATIENT:</span><strong x-text="$store.invoiceModal.invoice?.patientName || 'Walk-in Customer'"></strong></div>
-                    <div class="flex justify-between"><span>DISPENSER:</span><span x-text="$store.invoiceModal.invoice?.employeeName || 'Pharmacist'"></span></div>
+                    <div class="flex justify-between"><span>SALESMAN:</span><span x-text="$store.invoiceModal.invoice?.employeeName || 'Salesman'"></span></div>
                     <div class="flex justify-between"><span>PAYMENT:</span><strong x-text="$store.invoiceModal.invoice?.paymentMethod || 'Cash'"></strong></div>
                 </div>
 

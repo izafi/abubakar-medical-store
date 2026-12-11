@@ -13,7 +13,7 @@ export function registerSettingsManager(Alpine) {
         dbInfo: dbInfo || {},
 
         formData: {
-            storeName: initialSettings?.storeName || 'Abu Bakar Medical Store',
+            storeName: initialSettings?.storeName || 'Abubakar Medical Store',
             branchName: initialSettings?.branchName || 'Main Branch',
             tagline: initialSettings?.tagline || 'PHARMACY INVENTORY SYSTEM',
             currency: initialSettings?.currency || 'Rs',
@@ -239,7 +239,7 @@ export function registerSettingsManager(Alpine) {
 
         exportConfig() {
             const payload = {
-                system: `${this.formData.storeName || 'Abu Bakar Medical Store'} - Pharmacy Inventory System`,
+                system: `${this.formData.storeName || 'Abubakar Medical Store'} - Pharmacy Inventory System`,
                 exportedAt: new Date().toISOString(),
                 settings: this.formData,
                 policies: this.policies,

@@ -100,7 +100,7 @@
                                 required
                                 x-model="formData.storeName"
                                 class="w-full h-9 pl-9 pr-3 text-xs bg-slate-50 hover:bg-white focus:bg-white border border-slate-300 rounded-lg text-black font-bold focus:outline-none focus:border-[#1C9A58] focus:ring-2 focus:ring-[#1C9A58]/20 transition-all"
-                                placeholder="Abu Bakar Medical Store"
+                                placeholder="Abubakar Medical Store"
                             />
                             <i data-lucide="store" class="w-3.5 h-3.5 text-black absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                         </div>

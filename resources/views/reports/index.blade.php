@@ -14,9 +14,9 @@
     <div class="hidden print:block border-b-2 border-slate-800 pb-4 mb-6">
         <div class="flex items-start justify-between">
             <div class="flex items-center gap-3">
-                <img src="{{ asset('images/logo-mark.png') }}" alt="Logo" class="w-12 h-12 object-contain shrink-0">
+                <img src="{{ asset('images/logo-mark.png') }}?v=3" alt="{{ $storeSettings->store_name ?? 'Abubakar Medical Store' }}" class="w-12 h-12 object-contain shrink-0">
                 <div>
-                    <h1 class="text-2xl font-bold text-black">{{ $storeSettings->store_name ?? 'Abu Bakar Medical Store' }}</h1>
+                    <h1 class="text-2xl font-bold text-black">{{ $storeSettings->store_name ?? 'Abubakar Medical Store' }}</h1>
                     <p class="text-xs text-black mt-0.5">{{ $storeSettings->address ?? '' }} • {{ $storeSettings->phone ?? '' }}</p>
                     @if(!empty($storeSettings->license_number))
                         <p class="text-xs text-black">License #: {{ $storeSettings->license_number }}</p>
@@ -231,7 +231,7 @@
         <div class="min-w-0">
             <div class="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-800">
                 <span class="w-1.5 h-1.5 rounded-full bg-[#1C9A58] shrink-0"></span>
-                <span>{{ strtoupper($storeSettings->store_name ?? 'ABU BAKAR MEDICAL STORE') }} &bull; OFFICIAL AUDIT</span>
+                <span>{{ strtoupper($storeSettings->store_name ?? 'ABUBAKAR MEDICAL STORE') }} &bull; OFFICIAL AUDIT</span>
             </div>
             <h2 class="text-base sm:text-lg font-extrabold text-black tracking-tight mt-0.5 truncate" x-text="activeReport.name">
                 1. Daily Sales Report

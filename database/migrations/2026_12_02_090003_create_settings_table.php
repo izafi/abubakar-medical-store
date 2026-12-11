@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('settings', function (Blueprint $table) {
             $table->engine = 'InnoDB';
             $table->id();
-            $table->string('store_name')->default('Abu Bakar Medical Store');
+            $table->string('store_name')->default('Abubakar Medical Store');
             $table->string('branch_name')->default('Main Branch');
             $table->string('tagline')->default('PHARMACY INVENTORY SYSTEM');
             $table->string('currency', 20)->default('Rs');

@@ -133,7 +133,7 @@
         >
             <a href="{{ url('/') }}" class="flex items-center gap-2.5 min-w-0">
                 <div class="w-10 h-10 rounded-xl bg-white p-1 shrink-0 flex items-center justify-center shadow-md shadow-emerald-950/50 ring-1 ring-emerald-300/40 overflow-hidden">
-                    <img src="{{ asset('images/logo-mark.png') }}" alt="{{ $storeSettings->store_name ?? 'Abu Bakar Medical Store' }}" class="w-full h-full object-contain">
+                    <img src="{{ asset('images/logo-mark.png') }}?v=3" alt="{{ $storeSettings->store_name ?? 'Abubakar Medical Store' }}" class="w-full h-full object-contain">
                 </div>
                 <div @if($initialCollapsed) x-cloak @endif x-show="!sidebarCollapsed" class="min-w-0 flex-1">
                     <h1 data-store-name class="font-extrabold text-[12.5px] sm:text-[13px] tracking-tight text-white whitespace-nowrap leading-none truncate" title="{{ $storeSettings->store_name }}">
@@ -282,7 +282,7 @@
         <div class="px-3 py-3.5 border-b border-[#18523E] flex items-center justify-between">
             <div class="flex items-center gap-2.5 min-w-0">
                 <div class="w-10 h-10 rounded-xl bg-white p-1 shrink-0 flex items-center justify-center shadow-md shadow-emerald-950/50 ring-1 ring-emerald-300/40 overflow-hidden">
-                    <img src="{{ asset('images/logo-mark.png') }}" alt="{{ $storeSettings->store_name ?? 'Abu Bakar Medical Store' }}" class="w-full h-full object-contain">
+                    <img src="{{ asset('images/logo-mark.png') }}?v=3" alt="{{ $storeSettings->store_name ?? 'Abubakar Medical Store' }}" class="w-full h-full object-contain">
                 </div>
                 <div class="min-w-0">
                     <h1 data-store-name class="font-extrabold text-[13px] tracking-tight text-white truncate">{{ $storeSettings->store_name }}</h1>

@@ -24,7 +24,7 @@
             request()->routeIs('employees.*') => 'Employees & Permissions',
             request()->routeIs('reports.*') => 'Financial Reports',
             request()->routeIs('settings.*') => 'System Settings',
-            default => $storeSettings->store_name ?? 'Abu Bakar Medical Store',
+            default => $storeSettings->store_name ?? 'Abubakar Medical Store',
         };
     }
 @endphp

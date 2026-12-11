@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Station Sign In — {{ $storeSettings->store_name ?? 'Abu Bakar Medical Store' }}</title>
+    <title>Station Sign In — {{ $storeSettings->store_name ?? 'Abubakar Medical Store' }}</title>
 
-    <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('favicon.png') }}?v=2">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=2">
-    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}?v=2">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=2">
+    <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('favicon.png') }}?v=3">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=3">
+    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}?v=3">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=3">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
 
     <script>
         window.ABM_CONFIG = {
-            storeName: @js($storeSettings->store_name ?? 'Abu Bakar Medical Store'),
+            storeName: @js($storeSettings->store_name ?? 'Abubakar Medical Store'),
             tagline: @js($storeSettings->tagline ?? 'PHARMACY INVENTORY SYSTEM'),
             isAuthenticated: false,
             sidebarCollapsed: false,
@@ -108,9 +108,9 @@
         {{-- Top Brand Banner --}}
         <div class="bg-gradient-to-br from-[#0F3A2C] via-[#134D3A] to-[#0B2D22] px-4 sm:px-6 py-4 sm:py-5 text-center text-white relative">
             <div class="w-12 h-12 sm:w-14 sm:h-14 mx-auto rounded-xl bg-white p-1.5 flex items-center justify-center shadow-lg ring-2 ring-emerald-300/40 mb-2 overflow-hidden">
-                <img src="{{ asset('images/logo.png') }}" alt="{{ $storeSettings->store_name ?? 'Abu Bakar Medical Store' }}" class="w-full h-full object-contain">
+                <img src="{{ asset('images/logo.png') }}?v=3" alt="{{ $storeSettings->store_name ?? 'Abubakar Medical Store' }}" class="w-full h-full object-contain">
             </div>
-            <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-snug">{{ $storeSettings->store_name ?? 'Abu Bakar Medical Store' }}</h1>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-snug">{{ $storeSettings->store_name ?? 'Abubakar Medical Store' }}</h1>
             <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-200/90 mt-0.5">
                 {{ $storeSettings->tagline ?? 'PHARMACY INVENTORY & POS SYSTEM' }}
             </p>

@@ -9,7 +9,7 @@ namespace App\Constants;
 final class PharmacyConstants
 {
     public const APP_INFO = [
-        'NAME' => 'Abu Bakar Medical Store',
+        'NAME' => 'Abubakar Medical Store',
         'TAGLINE' => 'PHARMACY INVENTORY SYSTEM',
         'SHORT_NAME' => 'ABM Pharmacy',
         'VERSION' => '2.0.0',
