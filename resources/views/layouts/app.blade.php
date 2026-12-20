@@ -19,6 +19,10 @@
         window.ABM_CONFIG = {
             storeName: @js($storeSettings->store_name ?? 'Abubakar Medical Store'),
             tagline: @js($storeSettings->tagline ?? 'PHARMACY INVENTORY SYSTEM'),
+            address: @js($storeSettings->address ?? 'Main Bazar, Medical Market, Pakistan'),
+            phone: @js($storeSettings->phone ?? '+92 300 1234567'),
+            licenseNumber: @js($storeSettings->license_number ?? 'PB-LHR-2026-99042'),
+            logoUrl: @js(asset('images/logo-mark.png') . '?v=3'),
             currency: @js($storeSettings->currency ?? 'Rs'),
             currencySymbol: @js($storeSettings->currency_symbol ?? 'Rs.'),
             lowStockThreshold: @js($storeSettings->low_stock_threshold ?? 15),

@@ -1,14 +1,294 @@
 import apiClient, { formatters, alert } from './api';
 
 export function registerInvoiceModalStore(Alpine) {
+    const escapeHtml = (val) =>
+        String(val ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+
+    const buildThermalReceiptHtml = (inv) => {
+        const cfg = window.ABM_CONFIG || {};
+        const storeName = cfg.storeName || 'Abubakar Medical Store';
+        const tagline = cfg.tagline || 'PHARMACY INVENTORY SYSTEM';
+        const address = cfg.address || 'Main Bazar, Medical Market, Pakistan';
+        const phone = cfg.phone || '+92 300 1234567';
+        const licenseNumber = cfg.licenseNumber || 'PB-LHR-2026-99042';
+        const logoUrl = cfg.logoUrl || '/images/logo-mark.png?v=3';
+
+        const invoiceNumber = inv?.invoiceNumber || '';
+        const dateStr = formatters.formatDateTime(inv?.date || inv?.invoiceDate || inv?.saleDateTime);
+        const patientName = inv?.patientName || 'Walk-in Customer';
+        const salesman = inv?.employeeName || 'Salesman';
+        const paymentMethod = inv?.paymentMethod || 'Cash';
+        const items = Array.isArray(inv?.items) ? inv.items : [];
+        const subtotal = formatters.formatCurrency(inv?.subtotal);
+        const discountVal = Number(inv?.totalDiscount ?? inv?.discountAmount) || 0;
+        const discountStr = formatters.formatCurrency(discountVal);
+        const netTotal = formatters.formatCurrency(inv?.grandTotal ?? inv?.finalAmount);
+        const receivedVal = Number(inv?.amountReceived) || 0;
+        const receivedStr = formatters.formatCurrency(receivedVal);
+        const changeVal = Number(inv?.changeReturned) || 0;
+        const changeStr = formatters.formatCurrency(changeVal);
+
+        const itemsRows = items
+            .map((item) => {
+                const name = escapeHtml(item.medicineName || item.name || '');
+                const batch = escapeHtml(item.batchNumber || 'N/A');
+                const qty = escapeHtml(item.quantity ?? 0);
+                const total = escapeHtml(formatters.formatCurrency(item.total ?? item.finalTotal));
+                return `
+                    <tr>
+                        <td class="item-col">
+                            <div class="item-name">${name}</div>
+                            <div class="item-batch">B:${batch}</div>
+                        </td>
+                        <td class="qty-col">${qty}</td>
+                        <td class="total-col">${total}</td>
+                    </tr>
+                `;
+            })
+            .join('');
+
+        return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Receipt #${escapeHtml(invoiceNumber)}</title>
+<style>
+    @page {
+        size: 80mm auto;
+        margin: 0;
+    }
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+    html, body {
+        width: 76mm;
+        margin: 0 auto;
+        padding: 2mm 1.5mm;
+        background: #ffffff;
+        color: #000000;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 11px;
+        line-height: 1.35;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    .center { text-align: center; }
+    .logo {
+        width: 44px;
+        height: 44px;
+        object-fit: contain;
+        display: block;
+        margin: 0 auto 4px;
+    }
+    .store-name {
+        font-size: 14px;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+    }
+    .tagline {
+        font-size: 9.5px;
+        font-weight: 700;
+        margin-top: 1px;
+    }
+    .meta-sub {
+        font-size: 9px;
+        margin-top: 1px;
+    }
+    .divider {
+        border-top: 1px dashed #000000;
+        margin: 6px 0;
+    }
+    .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+        font-size: 10px;
+        margin-bottom: 2px;
+    }
+    .row strong {
+        font-weight: 700;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 10px;
+    }
+    thead th {
+        border-bottom: 1px solid #000000;
+        padding: 3px 0;
+        font-size: 9px;
+        text-transform: uppercase;
+        text-align: left;
+    }
+    thead th.qty-col { text-align: center; }
+    thead th.total-col { text-align: right; }
+    tbody td {
+        padding: 4px 0;
+        border-bottom: 1px dotted #666666;
+        vertical-align: top;
+    }
+    .item-col { padding-right: 4px; }
+    .item-name { font-weight: 700; word-break: break-word; }
+    .item-batch { font-size: 8.5px; }
+    .qty-col { text-align: center; font-weight: 700; white-space: nowrap; }
+    .total-col { text-align: right; font-weight: 700; white-space: nowrap; }
+    .totals .row { font-size: 10.5px; margin-bottom: 3px; }
+    .net-total {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        font-weight: 900;
+        border-top: 1px solid #000000;
+        padding-top: 4px;
+        margin-top: 4px;
+    }
+    .urdu-terms {
+        direction: rtl;
+        text-align: right;
+        font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+        font-size: 10.5px;
+        line-height: 1.55;
+        color: #000000;
+    }
+    .footer-note {
+        text-align: center;
+        font-size: 9px;
+        margin-top: 4px;
+    }
+</style>
+</head>
+<body>
+    <div class="center">
+        <img src="${escapeHtml(logoUrl)}" alt="${escapeHtml(storeName)}" class="logo" />
+        <div class="store-name">${escapeHtml(storeName)}</div>
+        <div class="tagline">${escapeHtml(tagline)}</div>
+        <div class="meta-sub">${escapeHtml(address)}</div>
+        <div class="meta-sub">Ph: ${escapeHtml(phone)} | Lic: ${escapeHtml(licenseNumber)}</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="row"><span>INVOICE:</span><strong>${escapeHtml(invoiceNumber)}</strong></div>
+    <div class="row"><span>DATE:</span><span>${escapeHtml(dateStr)}</span></div>
+    <div class="row"><span>PATIENT:</span><strong>${escapeHtml(patientName)}</strong></div>
+    <div class="row"><span>SALESMAN:</span><span>${escapeHtml(salesman)}</span></div>
+    <div class="row"><span>PAYMENT:</span><strong>${escapeHtml(paymentMethod)}</strong></div>
+
+    <div class="divider"></div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ITEM</th>
+                <th class="qty-col">QTY</th>
+                <th class="total-col">TOTAL</th>
+            </tr>
+        </thead>
+        <tbody>
+            ${itemsRows}
+        </tbody>
+    </table>
+
+    <div class="divider"></div>
+
+    <div class="totals">
+        <div class="row"><span>SUBTOTAL:</span><span>${escapeHtml(subtotal)}</span></div>
+        ${discountVal > 0 ? `<div class="row"><span>DISCOUNT:</span><span>-${escapeHtml(discountStr)}</span></div>` : ''}
+        <div class="net-total"><span>NET TOTAL:</span><span>${escapeHtml(netTotal)}</span></div>
+        ${receivedVal > 0 ? `<div class="row" style="margin-top:4px;"><span>CASH ADJUSTMENT:</span><span>${escapeHtml(receivedStr)}</span></div>` : ''}
+        ${changeVal > 0 ? `<div class="row"><span>CHANGE:</span><strong>${escapeHtml(changeStr)}</strong></div>` : ''}
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="urdu-terms" dir="rtl" lang="ur">
+        <div>1- ادویات کی واپسی سات یوم کے اندر ہوگی۔</div>
+        <div>2- فریج آئٹم واپسی / تبدیل نہیں ہوں گے۔</div>
+        <div>3- سرجیکل آئٹم واپسی / تبدیل نہیں ہوں گے۔</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="footer-note">Thank you for visiting! Get well soon.</div>
+</body>
+</html>`;
+    };
+
+    const triggerThermalIframePrint = (inv) => {
+        if (!inv) return;
+
+        const existingFrame = document.getElementById('abm-thermal-print-frame');
+        if (existingFrame) {
+            existingFrame.remove();
+        }
+
+        const iframe = document.createElement('iframe');
+        iframe.id = 'abm-thermal-print-frame';
+        iframe.setAttribute('aria-hidden', 'true');
+        iframe.style.position = 'fixed';
+        iframe.style.right = '0';
+        iframe.style.bottom = '0';
+        iframe.style.width = '0';
+        iframe.style.height = '0';
+        iframe.style.border = '0';
+        iframe.style.visibility = 'hidden';
+        document.body.appendChild(iframe);
+
+        const doc = iframe.contentDocument || iframe.contentWindow?.document;
+        if (!doc) {
+            iframe.remove();
+            window.print();
+            return;
+        }
+
+        doc.open();
+        doc.write(buildThermalReceiptHtml(inv));
+        doc.close();
+
+        let printed = false;
+        const doPrint = () => {
+            if (printed) return;
+            printed = true;
+            try {
+                const win = iframe.contentWindow;
+                win?.focus();
+                win?.print();
+            } catch {
+                window.print();
+            } finally {
+                setTimeout(() => {
+                    iframe.remove();
+                }, 2500);
+            }
+        };
+
+        const img = doc.querySelector('img');
+        if (img && !img.complete) {
+            img.onload = () => setTimeout(doPrint, 30);
+            img.onerror = () => setTimeout(doPrint, 30);
+            setTimeout(doPrint, 450);
+        } else {
+            setTimeout(doPrint, 40);
+        }
+    };
+
     Alpine.store('invoiceModal', {
         isOpen: false,
         invoice: null,
-        printFormat: 'a4',
+        printFormat: 'thermal',
 
         open(invoiceData) {
             if (!invoiceData) return;
             this.invoice = invoiceData;
+            this.printFormat = 'thermal';
             this.isOpen = true;
             document.body.classList.add('invoice-modal-open');
             setTimeout(() => window.refreshLucideIcons?.(), 20);
@@ -20,9 +300,16 @@ export function registerInvoiceModalStore(Alpine) {
             document.body.classList.remove('invoice-modal-open');
         },
 
-        print() {
-            document.body.classList.add('invoice-modal-open');
-            window.print();
+        print(invoiceData = null) {
+            const target = invoiceData || this.invoice;
+            if (!target) return;
+            triggerThermalIframePrint(target);
+        },
+
+        printDirect(invoiceData) {
+            if (!invoiceData) return;
+            this.invoice = invoiceData;
+            triggerThermalIframePrint(invoiceData);
         },
 
         formatPrice(val) {
@@ -63,7 +350,7 @@ const makeEmptyRow = () => ({
     expiryDate: '',
     pack: 'Tablet',
     pcs: 1,
-    qty: 1,
+    qty: '',
     stock: 0,
     purchasePrice: 0,
     price: 0,
@@ -255,6 +542,14 @@ export function registerPosManager(Alpine) {
         },
 
         onSearchFocus(idx, inputEl) {
+            const incompleteIdx = this.findIncompleteQtyRow(idx);
+            if (incompleteIdx !== -1) {
+                const badRow = this.rows[incompleteIdx];
+                alert.toast(`Please enter quantity for ${badRow.medicineName || 'selected medicine'} first.`, 'warning');
+                this.closeDropdown();
+                this.focusRowQty(incompleteIdx);
+                return;
+            }
             this.activeRowIdx = idx;
             this.activeInputEl = inputEl || null;
             this.highlightedIdx = 0;
@@ -369,14 +664,45 @@ export function registerPosManager(Alpine) {
             }
 
             if (row.medicineId) {
-                this.addRowAndFocus();
+                if (!this.isRowQtyValid(row)) {
+                    alert.toast(`Please enter quantity for ${row.medicineName} first.`, 'warning');
+                    this.focusRowQty(idx);
+                    return;
+                }
+                if (idx === this.rows.length - 1) {
+                    this.addRowAndFocus();
+                } else {
+                    this.focusRowSearch(idx + 1);
+                }
             }
         },
 
         onRowFieldEnter(idx) {
             const row = this.rows[idx];
-            if (row && row.medicineId) {
+            if (!row || !row.medicineId) return;
+
+            const qtyNum = parseInt(row.qty, 10);
+            const maxStock = Math.max(1, Number(row.stock) || 1);
+            if (!Number.isFinite(qtyNum) || qtyNum < 1) {
+                alert.toast(`Please enter quantity for ${row.medicineName} before moving to the next medicine.`, 'warning');
+                this.focusRowQty(idx);
+                return;
+            }
+            if (qtyNum > maxStock) {
+                row.qty = maxStock;
+                alert.toast(`Maximum available stock (${maxStock}) reached for ${row.medicineName}.`, 'warning');
+                this.syncRowsToPosCart();
+                this.focusRowQty(idx);
+                return;
+            }
+
+            row.qty = qtyNum;
+            this.syncRowsToPosCart();
+
+            if (idx === this.rows.length - 1) {
                 this.addRowAndFocus();
+            } else {
+                this.focusRowSearch(idx + 1);
             }
         },
 
@@ -429,7 +755,7 @@ export function registerPosManager(Alpine) {
             row.expiryDate = batch.expiryDate || '';
             row.pack = PACK_TYPES.includes(med.type) ? med.type : 'Tablet';
             row.pcs = 1;
-            row.qty = 1;
+            row.qty = '';
             row.stock = Math.max(0, Number(batch.availableQuantity) || 0);
             row.purchasePrice = Number(batch.purchasePrice ?? med.purchasePrice ?? 0);
             row.price = Number(batch.sellingPrice ?? med.sellingPrice ?? 0);
@@ -437,13 +763,42 @@ export function registerPosManager(Alpine) {
             this.closeDropdown();
             this.syncRowsToPosCart();
 
-            // Automatically ensure there's a ready next row if this was the last row
-            if (rowIdx === this.rows.length - 1) {
-                this.addRowAndFocus();
+            // Auto-focus QTY field immediately so user must enter quantity before moving to next medicine
+            this.focusRowQty(rowIdx);
+        },
+
+        isRowQtyValid(row) {
+            if (!row || !row.medicineId) return true;
+            const raw = String(row.qty ?? '').trim();
+            if (raw === '') return false;
+            const num = parseInt(raw, 10);
+            const maxStock = Math.max(1, Number(row.stock) || 1);
+            return Number.isFinite(num) && num >= 1 && num <= maxStock;
+        },
+
+        findIncompleteQtyRow(excludeIdx = -1) {
+            return this.rows.findIndex((r, i) => i !== excludeIdx && r.medicineId && !this.isRowQtyValid(r));
+        },
+
+        ensureRowsHaveValidQty(excludeIdx = -1) {
+            const badIdx = this.findIncompleteQtyRow(excludeIdx);
+            if (badIdx === -1) return true;
+            const badRow = this.rows[badIdx];
+            const num = parseInt(badRow.qty, 10);
+            if (Number.isFinite(num) && num > Number(badRow.stock)) {
+                badRow.qty = Math.max(1, Number(badRow.stock) || 1);
+                alert.toast(`Maximum available stock (${badRow.stock}) for ${badRow.medicineName}.`, 'warning');
+            } else {
+                alert.toast(`Please enter quantity for ${badRow.medicineName || 'selected medicine'} before moving to the next medicine.`, 'warning');
             }
+            this.focusRowQty(badIdx);
+            return false;
         },
 
         addRowAndFocus() {
+            if (!this.ensureRowsHaveValidQty()) {
+                return;
+            }
             const newRow = makeEmptyRow();
             this.rows.push(newRow);
             this.$nextTick(() => {
@@ -461,6 +816,24 @@ export function registerPosManager(Alpine) {
             });
         },
 
+        focusRowQty(idx) {
+            const row = this.rows[idx];
+            if (!row) return;
+            this.$nextTick(() => {
+                setTimeout(() => {
+                    const el = document.getElementById(`pos-qty-${row.uid}`);
+                    if (el) {
+                        el.focus();
+                        try {
+                            el.select();
+                        } catch {
+                            // Ignore if input type does not support select()
+                        }
+                    }
+                }, 10);
+            });
+        },
+
         removeRow(idx) {
             if (this.rows.length <= 1) {
                 this.rows = [makeEmptyRow()];
@@ -475,17 +848,52 @@ export function registerPosManager(Alpine) {
             const row = this.rows[idx];
             if (!row) return;
             const maxStock = row.medicineId ? Math.max(1, Number(row.stock) || 1) : 9999;
-            const next = Math.max(1, Math.min(maxStock, (Number(row.qty) || 1) + delta));
-            row.qty = next;
+            const current = parseInt(row.qty, 10);
+            if (!Number.isFinite(current) || current < 1) {
+                row.qty = 1;
+            } else {
+                row.qty = Math.max(1, Math.min(maxStock, current + delta));
+            }
             this.syncRowsToPosCart();
         },
 
-        onQtyInput(idx) {
+        onQtyTyping(idx) {
             const row = this.rows[idx];
             if (!row) return;
+            const raw = String(row.qty ?? '').trim();
+            if (raw === '') {
+                return;
+            }
+            const parsed = parseInt(raw, 10);
+            if (!Number.isFinite(parsed)) {
+                row.qty = '';
+                return;
+            }
             const maxStock = row.medicineId ? Math.max(1, Number(row.stock) || 1) : 9999;
-            row.qty = Math.max(1, Math.min(maxStock, parseInt(row.qty, 10) || 1));
+            if (row.medicineId && parsed > maxStock) {
+                row.qty = maxStock;
+                alert.toast(`Maximum available stock is ${maxStock} for ${row.medicineName}.`, 'warning');
+            }
             this.syncRowsToPosCart();
+        },
+
+        onQtyBlur(idx) {
+            const row = this.rows[idx];
+            if (!row) return;
+            const raw = String(row.qty ?? '').trim();
+            if (raw === '') return;
+            const maxStock = row.medicineId ? Math.max(1, Number(row.stock) || 1) : 9999;
+            const parsed = parseInt(raw, 10);
+            if (Number.isFinite(parsed) && parsed >= 1) {
+                row.qty = Math.min(maxStock, parsed);
+                this.syncRowsToPosCart();
+            } else {
+                row.qty = '';
+            }
+        },
+
+        onQtyInput(idx) {
+            this.onQtyBlur(idx);
         },
 
         rowAmount(row) {
@@ -552,18 +960,7 @@ export function registerPosManager(Alpine) {
         },
 
         get paymentReceivedLabel() {
-            switch (this.paymentMethod) {
-                case 'Card':
-                    return 'Card received';
-                case 'JazzCash':
-                    return 'JazzCash received';
-                case 'EasyPaisa':
-                    return 'EasyPaisa received';
-                case 'Bank Transfer':
-                    return 'Bank transfer received';
-                default:
-                    return 'Cash received';
-            }
+            return 'Cash Adjustment';
         },
 
         togglePaymentMethod() {
@@ -673,6 +1070,17 @@ export function registerPosManager(Alpine) {
                 }
             }
 
+            // Prevent moving out of Qty via Left/Right arrows if medicine is selected without valid quantity
+            if (navKind === 'qty' && (key === 'ArrowLeft' || key === 'ArrowRight')) {
+                const rowIdx = Number(active.getAttribute('data-pos-row'));
+                const row = this.rows[rowIdx];
+                if (row && row.medicineId && !this.isRowQtyValid(row)) {
+                    event.preventDefault();
+                    alert.toast(`Please enter quantity for ${row.medicineName} first.`, 'warning');
+                    return;
+                }
+            }
+
             // If product autocomplete dropdown is open, let ArrowUp/ArrowDown navigate suggestions
             if (navKind === 'product' && this.dropdownOpen && (key === 'ArrowDown' || key === 'ArrowUp')) {
                 return;
@@ -771,7 +1179,10 @@ export function registerPosManager(Alpine) {
 
             if (errs.length > 0) {
                 alert.validationError(errs, 'Cannot Complete Sale');
-                if (needsReceivedFocus) {
+                const badQtyIdx = this.findIncompleteQtyRow();
+                if (badQtyIdx !== -1) {
+                    setTimeout(() => this.focusRowQty(badQtyIdx), 100);
+                } else if (needsReceivedFocus) {
                     const receivedInput = (this.$root || this.$el || document).querySelector('[data-pos-nav="received"]');
                     setTimeout(() => this.focusNavElement(receivedInput), 100);
                 }
@@ -809,10 +1220,7 @@ export function registerPosManager(Alpine) {
                 window.dispatchEvent(new CustomEvent('abm:inventory-changed'));
 
                 if ((mode === 'print' || mode === 'pdf') && invoice) {
-                    Alpine.store('invoiceModal').open(invoice);
-                    if (mode === 'print') {
-                        setTimeout(() => Alpine.store('invoiceModal').print(), 250);
-                    }
+                    Alpine.store('invoiceModal').printDirect(invoice);
                 }
             } catch (err) {
                 alert.error('Sale Failed', err?.message || 'Unable to complete sale.');

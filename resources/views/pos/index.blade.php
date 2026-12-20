@@ -92,18 +92,18 @@
                 <p class="text-[11px] font-extrabold text-black uppercase tracking-wider">Products</p>
 
                 <div class="rounded-xl border border-slate-200 overflow-hidden">
-                    {{-- Responsive Products Table (Horizontal scroll on mobile < lg, zero scrollbar on desktop >= lg) --}}
-                    <div class="w-full overflow-x-auto lg:overflow-x-hidden">
-                        <table class="w-full min-w-[780px] lg:min-w-full text-left border-collapse">
+                    {{-- Responsive Products Table --}}
+                    <div class="w-full overflow-x-auto">
+                        <table class="w-full min-w-[680px] text-left border-collapse">
                             <thead>
                                 <tr class="bg-slate-50 border-b border-slate-200 text-[10.5px] font-bold text-black uppercase tracking-wider">
-                                    <th class="py-2.5 pl-3.5 pr-2 w-[43%]">Product</th>
-                                    <th class="py-2.5 px-2 w-[13%]">Pack</th>
-                                    <th class="py-2.5 px-2 w-[15%] text-center">Qty</th>
-                                    <th class="py-2.5 px-2 w-[7%] text-center">Stock</th>
+                                    <th class="py-2.5 pl-3.5 pr-2 w-[38%]">Product</th>
+                                    <th class="py-2.5 px-2 w-[14%]">Pack</th>
+                                    <th class="py-2.5 px-2 w-[16%] text-center">Qty</th>
+                                    <th class="py-2.5 px-2 w-[8%] text-center">Stock</th>
                                     <th class="py-2.5 px-2 w-[11%] text-right">Price</th>
-                                    <th class="py-2.5 px-2 w-[8%] text-right">Amount</th>
-                                    <th class="py-2.5 pl-1 pr-3 w-[3%]"></th>
+                                    <th class="py-2.5 px-2 w-[9%] text-right">Amount</th>
+                                    <th class="py-2.5 pl-1 pr-3 w-[4%]"></th>
                                 </tr>
                             </thead>
 
@@ -155,15 +155,18 @@
                                                     class="w-7 h-full flex items-center justify-center text-black hover:bg-slate-100 font-bold text-xs cursor-pointer"
                                                 >&minus;</button>
                                                 <input
+                                                    :id="'pos-qty-' + row.uid"
                                                     type="number"
                                                     min="1"
+                                                    placeholder="Qty"
                                                     data-pos-nav="qty"
                                                     :data-pos-row="idx"
                                                     data-pos-col="2"
-                                                    x-model.number="row.qty"
-                                                    @change="onQtyInput(idx)"
+                                                    x-model="row.qty"
+                                                    @input="onQtyTyping(idx)"
+                                                    @blur="onQtyBlur(idx)"
                                                     @keydown.enter.prevent="onRowFieldEnter(idx)"
-                                                    class="w-10 h-full text-center text-xs font-bold text-black focus:outline-none tabular-nums"
+                                                    class="w-11 h-full text-center text-xs font-bold text-black placeholder:text-slate-400 focus:outline-none tabular-nums"
                                                 />
                                                 <button
                                                     type="button"
@@ -308,7 +311,7 @@
                         <div class="space-y-2 pt-1">
                             <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 text-xs">
                                 <span class="font-semibold text-black whitespace-nowrap">
-                                    <span x-text="paymentReceivedLabel">Cash received</span>
+                                    <span x-text="paymentReceivedLabel">Cash Adjustment</span>
                                     <span class="text-rose-600">*</span>
                                 </span>
                                 <div class="flex items-center gap-1.5 ml-auto">
@@ -409,17 +412,7 @@
                                 class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-emerald-50 text-[#1C9A58] border border-[#1C9A58] disabled:opacity-60 text-xs font-bold transition cursor-pointer whitespace-nowrap"
                             >
                                 <i data-lucide="printer" class="w-3.5 h-3.5"></i>
-                                <span>Save &amp; Print (F9)</span>
-                            </button>
-
-                            <button
-                                type="button"
-                                @click="saveSale('pdf')"
-                                :disabled="isSaving"
-                                class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-black border border-slate-200 disabled:opacity-60 text-xs font-bold transition cursor-pointer whitespace-nowrap"
-                            >
-                                <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
-                                <span>Save &amp; PDF</span>
+                                <span>Save &amp; Print 80mm (F9)</span>
                             </button>
                         </div>
                     @endpermission

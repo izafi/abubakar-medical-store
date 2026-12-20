@@ -193,8 +193,7 @@ export function registerSalesHistoryManager(Alpine) {
 
             printInvoice(sale) {
                 if (!sale) return;
-                Alpine.store('invoiceModal').open(sale);
-                setTimeout(() => Alpine.store('invoiceModal').print(), 250);
+                Alpine.store('invoiceModal').printDirect(sale);
             },
 
             // Customer Return Modal Actions
