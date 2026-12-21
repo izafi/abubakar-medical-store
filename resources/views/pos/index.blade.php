@@ -301,17 +301,34 @@
                             </div>
                         </div>
 
+                        {{-- Cash Adjustment (Minus from Total) --}}
+                        <div class="flex items-center justify-between gap-2 text-xs">
+                            <span class="font-semibold text-black">Cash Adjustment</span>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-xs font-bold text-rose-600">&minus;</span>
+                                <input
+                                    type="number"
+                                    min="0"
+                                    step="0.01"
+                                    x-model="cashAdjustment"
+                                    data-pos-nav="adjustment"
+                                    placeholder="0.00"
+                                    class="w-24 h-8 px-2.5 text-xs font-mono font-bold text-right bg-white border border-slate-200 rounded-lg text-black focus:outline-none focus:border-[#1C9A58]"
+                                />
+                            </div>
+                        </div>
+
                         {{-- Bill total --}}
                         <div class="flex items-center justify-between pt-2.5 border-t border-slate-100">
                             <span class="text-xs font-extrabold text-black">Bill total</span>
                             <span class="font-mono text-base font-extrabold text-[#1C9A58] tabular-nums" x-text="formatAmount(billTotal)">0.00</span>
                         </div>
 
-                        {{-- Payment Method & Amount Received --}}
+                        {{-- Payment Method & Cash Received --}}
                         <div class="space-y-2 pt-1">
                             <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 text-xs">
                                 <span class="font-semibold text-black whitespace-nowrap">
-                                    <span x-text="paymentReceivedLabel">Cash Adjustment</span>
+                                    <span x-text="paymentReceivedLabel">Cash received</span>
                                     <span class="text-rose-600">*</span>
                                 </span>
                                 <div class="flex items-center gap-1.5 ml-auto">

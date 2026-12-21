@@ -114,7 +114,7 @@
                             x-show="(Number($store.invoiceModal.invoice?.totalDiscount ?? $store.invoiceModal.invoice?.discountAmount) || 0) > 0"
                             class="flex justify-between"
                         >
-                            <span>DISCOUNT:</span>
+                            <span>ADJUSTMENT / DISC:</span>
                             <span x-text="`-${$store.invoiceModal.formatPrice($store.invoiceModal.invoice?.totalDiscount ?? $store.invoiceModal.invoice?.discountAmount)}`"></span>
                         </div>
                         <div class="flex justify-between text-sm font-black pt-1 border-t border-gray-400">
@@ -124,7 +124,7 @@
                         <template x-if="(Number($store.invoiceModal.invoice?.amountReceived) || 0) > 0">
                             <div class="pt-1 border-t border-dashed border-gray-300 space-y-0.5 text-[10px]">
                                 <div class="flex justify-between">
-                                    <span>CASH ADJUSTMENT:</span>
+                                    <span>CASH RECEIVED:</span>
                                     <span x-text="$store.invoiceModal.formatPrice($store.invoiceModal.invoice?.amountReceived)"></span>
                                 </div>
                                 <div

@@ -201,9 +201,9 @@ export function registerInvoiceModalStore(Alpine) {
 
     <div class="totals">
         <div class="row"><span>SUBTOTAL:</span><span>${escapeHtml(subtotal)}</span></div>
-        ${discountVal > 0 ? `<div class="row"><span>DISCOUNT:</span><span>-${escapeHtml(discountStr)}</span></div>` : ''}
+        ${discountVal > 0 ? `<div class="row"><span>ADJUSTMENT / DISC:</span><span>-${escapeHtml(discountStr)}</span></div>` : ''}
         <div class="net-total"><span>NET TOTAL:</span><span>${escapeHtml(netTotal)}</span></div>
-        ${receivedVal > 0 ? `<div class="row" style="margin-top:4px;"><span>CASH ADJUSTMENT:</span><span>${escapeHtml(receivedStr)}</span></div>` : ''}
+        ${receivedVal > 0 ? `<div class="row" style="margin-top:4px;"><span>CASH RECEIVED:</span><span>${escapeHtml(receivedStr)}</span></div>` : ''}
         ${changeVal > 0 ? `<div class="row"><span>CHANGE:</span><strong>${escapeHtml(changeStr)}</strong></div>` : ''}
     </div>
 
@@ -384,6 +384,7 @@ export function registerPosManager(Alpine) {
         // Payment Panel State
         discountValue: '',
         discountMode: 'percent', // 'percent' | 'amount'
+        cashAdjustment: '',
         paymentMethod: 'Cash', // 'Cash' | 'Card' | 'JazzCash' | 'EasyPaisa' | 'Bank Transfer'
         paymentMethods: ['Cash', 'Card', 'JazzCash', 'EasyPaisa', 'Bank Transfer'],
         cashReceived: '',
@@ -919,8 +920,18 @@ export function registerPosManager(Alpine) {
             return Math.min(this.productsTotal, Math.round(val * 100) / 100);
         },
 
+        get computedCashAdjustment() {
+            const val = Math.max(0, Number(this.cashAdjustment) || 0);
+            const afterDiscount = Math.max(0, Math.round((this.productsTotal - this.computedDiscountAmount) * 100) / 100);
+            if (val <= 0 || afterDiscount <= 0) return 0;
+            return Math.min(afterDiscount, Math.round(val * 100) / 100);
+        },
+
         get billTotal() {
-            return Math.max(0, Math.round((this.productsTotal - this.computedDiscountAmount) * 100) / 100);
+            return Math.max(
+                0,
+                Math.round((this.productsTotal - this.computedDiscountAmount - this.computedCashAdjustment) * 100) / 100
+            );
         },
 
         get numericReceived() {
@@ -960,7 +971,18 @@ export function registerPosManager(Alpine) {
         },
 
         get paymentReceivedLabel() {
-            return 'Cash Adjustment';
+            switch (this.paymentMethod) {
+                case 'Card':
+                    return 'Card received';
+                case 'JazzCash':
+                    return 'JazzCash received';
+                case 'EasyPaisa':
+                    return 'EasyPaisa received';
+                case 'Bank Transfer':
+                    return 'Bank transfer received';
+                default:
+                    return 'Cash received';
+            }
         },
 
         togglePaymentMethod() {
@@ -977,6 +999,7 @@ export function registerPosManager(Alpine) {
             this.note = '';
             this.discountValue = '';
             this.discountMode = 'percent';
+            this.cashAdjustment = '';
             this.paymentMethod = 'Cash';
             this.cashReceived = '';
             this.closeDropdown();
@@ -1198,7 +1221,7 @@ export function registerPosManager(Alpine) {
                 doctorName: 'Counter',
                 prescription: this.note.trim() || 'Counter dispensing',
                 paymentMethod: this.paymentMethod,
-                orderDiscount: this.computedDiscountAmount,
+                orderDiscount: Math.round((this.computedDiscountAmount + this.computedCashAdjustment) * 100) / 100,
                 amountReceived: this.numericReceived,
                 items: validRows.map((r) => ({
                     batchId: r.batchId,
