@@ -27,6 +27,8 @@
             currencySymbol: @js($storeSettings->currency_symbol ?? 'Rs.'),
             lowStockThreshold: @js($storeSettings->low_stock_threshold ?? 15),
             nearExpiryDays: @js($storeSettings->near_expiry_days ?? 60),
+            thermalPaperWidthMm: @js((int) ($storeSettings->thermal_paper_width_mm ?? 80)),
+            thermalBottomFeedMm: @js((int) ($storeSettings->thermal_bottom_feed_mm ?? 8)),
             isAuthenticated: @js(auth()->check()),
             sidebarCollapsed: @js((bool) (auth()->user()?->sidebar_collapsed ?? false)),
             alerts: {

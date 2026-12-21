@@ -258,6 +258,53 @@
                 </div>
             </div>
 
+            {{-- Section 4: Thermal Receipt Printer (Auto Single-Slip Height) --}}
+            <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-3.5">
+                <div class="flex items-center gap-2 pb-2.5 border-b border-slate-200">
+                    <div class="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0">
+                        <i data-lucide="printer" class="w-3.5 h-3.5 text-[#1C9A58]"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-sm font-bold text-black">Thermal Receipt Printer</h2>
+                        <p class="text-xs text-slate-500 font-semibold mt-0.5">
+                            Automatically measures exact single-slip height so the printer stops right after each receipt
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-black mb-1">
+                            Thermal Roll Width
+                        </label>
+                        <select
+                            x-model.number="formData.thermalPaperWidthMm"
+                            class="w-full h-9 px-3 text-xs bg-slate-50 hover:bg-white focus:bg-white border border-slate-300 rounded-lg text-black font-bold focus:outline-none focus:border-[#1C9A58] focus:ring-2 focus:ring-[#1C9A58]/20 transition-all cursor-pointer"
+                        >
+                            <option :value="80">80mm Thermal Roll (Standard)</option>
+                            <option :value="58">58mm Thermal Roll (Compact)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-black mb-1">
+                            Bottom Cut Margin (mm)
+                        </label>
+                        <input
+                            type="number"
+                            min="0"
+                            max="40"
+                            x-model.number="formData.thermalBottomFeedMm"
+                            class="w-full h-9 px-3 text-xs bg-slate-50 hover:bg-white focus:bg-white border border-slate-300 rounded-lg text-black font-bold focus:outline-none focus:border-[#1C9A58] focus:ring-2 focus:ring-[#1C9A58]/20 transition-all"
+                            placeholder="8"
+                        />
+                        <p class="text-[11px] text-slate-500 font-medium mt-1">
+                            Extra space (0–40 mm) below the last line so the cutter does not clip text. Default: 8 mm.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
             <div class="flex justify-end pt-1">
                 <button
                     type="submit"

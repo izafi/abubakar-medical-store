@@ -17,6 +17,8 @@ export function registerInvoiceModalStore(Alpine) {
         const phone = cfg.phone || '+92 300 1234567';
         const licenseNumber = cfg.licenseNumber || 'PB-LHR-2026-99042';
         const logoUrl = cfg.logoUrl || '/images/logo-mark.png?v=3';
+        const paperWidthMm = Number(cfg.thermalPaperWidthMm) === 58 ? 58 : 80;
+        const contentWidthMm = paperWidthMm === 58 ? 52 : 72;
 
         const invoiceNumber = inv?.invoiceNumber || '';
         const dateStr = formatters.formatDateTime(inv?.date || inv?.invoiceDate || inv?.saleDateTime);
@@ -59,7 +61,7 @@ export function registerInvoiceModalStore(Alpine) {
 <title>Receipt #${escapeHtml(invoiceNumber)}</title>
 <style>
     @page {
-        size: 80mm auto;
+        size: ${paperWidthMm}mm auto;
         margin: 0;
     }
     * {
@@ -68,13 +70,15 @@ export function registerInvoiceModalStore(Alpine) {
         padding: 0;
     }
     html, body {
-        width: 76mm;
+        width: ${contentWidthMm}mm;
+        height: auto;
+        min-height: 0;
         margin: 0 auto;
         padding: 2mm 1.5mm;
         background: #ffffff;
         color: #000000;
         font-family: 'Courier New', Courier, monospace;
-        font-size: 11px;
+        font-size: ${paperWidthMm === 58 ? '10px' : '11px'};
         line-height: 1.35;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
@@ -225,19 +229,25 @@ export function registerInvoiceModalStore(Alpine) {
     const triggerThermalIframePrint = (inv) => {
         if (!inv) return;
 
+        const cfg = window.ABM_CONFIG || {};
+        const paperWidthMm = Number(cfg.thermalPaperWidthMm) === 58 ? 58 : 80;
+        const contentWidthMm = paperWidthMm === 58 ? 52 : 72;
+        const bottomFeedMm = Math.max(0, Math.min(40, Number(cfg.thermalBottomFeedMm ?? 8)));
+
         const existingFrame = document.getElementById('abm-thermal-print-frame');
         if (existingFrame) {
             existingFrame.remove();
         }
 
+        // Render off-screen at the real thermal paper width so we can measure exact single-slip height
         const iframe = document.createElement('iframe');
         iframe.id = 'abm-thermal-print-frame';
         iframe.setAttribute('aria-hidden', 'true');
         iframe.style.position = 'fixed';
-        iframe.style.right = '0';
-        iframe.style.bottom = '0';
-        iframe.style.width = '0';
-        iframe.style.height = '0';
+        iframe.style.left = '-9999px';
+        iframe.style.top = '0';
+        iframe.style.width = `${contentWidthMm}mm`;
+        iframe.style.height = 'auto';
         iframe.style.border = '0';
         iframe.style.visibility = 'hidden';
         document.body.appendChild(iframe);
@@ -258,6 +268,33 @@ export function registerInvoiceModalStore(Alpine) {
             if (printed) return;
             printed = true;
             try {
+                // Measure exact rendered slip height in pixels -> convert to mm (96px = 25.4mm)
+                const contentPx = Math.ceil(
+                    Math.max(doc.body?.scrollHeight || 0, doc.documentElement?.scrollHeight || 0)
+                );
+                const exactHeightMm = Math.max(55, Math.ceil(contentPx * 0.264583) + bottomFeedMm);
+
+                // Inject explicit numeric @page height so Chrome on Windows prints ONLY this single slip
+                const pageStyle = doc.createElement('style');
+                pageStyle.textContent = `
+                    @page {
+                        size: ${paperWidthMm}mm ${exactHeightMm}mm !important;
+                        margin: 0 !important;
+                    }
+                    @media print {
+                        html, body {
+                            width: ${contentWidthMm}mm !important;
+                            height: ${exactHeightMm}mm !important;
+                            min-height: 0 !important;
+                            max-height: ${exactHeightMm}mm !important;
+                            overflow: hidden !important;
+                            page-break-after: avoid !important;
+                            break-after: avoid !important;
+                        }
+                    }
+                `;
+                doc.head?.appendChild(pageStyle);
+
                 const win = iframe.contentWindow;
                 win?.focus();
                 win?.print();

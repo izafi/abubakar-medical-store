@@ -24,6 +24,8 @@ export function registerSettingsManager(Alpine) {
             licenseNumber: initialSettings?.licenseNumber || 'PB-LHR-2026-99042',
             lowStockThreshold: Number(initialSettings?.lowStockThreshold ?? 15),
             nearExpiryDays: Number(initialSettings?.nearExpiryDays ?? 60),
+            thermalPaperWidthMm: Number(initialSettings?.thermalPaperWidthMm ?? 80) === 58 ? 58 : 80,
+            thermalBottomFeedMm: Number(initialSettings?.thermalBottomFeedMm ?? 8),
         },
 
         policies: {
@@ -68,6 +70,8 @@ export function registerSettingsManager(Alpine) {
                 licenseNumber: updated.licenseNumber ?? this.formData.licenseNumber,
                 lowStockThreshold: Number(updated.lowStockThreshold ?? this.formData.lowStockThreshold),
                 nearExpiryDays: Number(updated.nearExpiryDays ?? this.formData.nearExpiryDays),
+                thermalPaperWidthMm: Number(updated.thermalPaperWidthMm ?? this.formData.thermalPaperWidthMm) === 58 ? 58 : 80,
+                thermalBottomFeedMm: Number(updated.thermalBottomFeedMm ?? this.formData.thermalBottomFeedMm),
             };
 
             // Live-update global ABM_CONFIG & Sidebar/Header branding nodes immediately
@@ -79,6 +83,8 @@ export function registerSettingsManager(Alpine) {
                 currencySymbol: this.formData.currencySymbol,
                 lowStockThreshold: this.formData.lowStockThreshold,
                 nearExpiryDays: this.formData.nearExpiryDays,
+                thermalPaperWidthMm: this.formData.thermalPaperWidthMm,
+                thermalBottomFeedMm: this.formData.thermalBottomFeedMm,
             };
 
             document.querySelectorAll('[data-store-name]').forEach((el) => {
@@ -173,6 +179,8 @@ export function registerSettingsManager(Alpine) {
                     email: this.formData.email,
                     address: this.formData.address,
                     licenseNumber: this.formData.licenseNumber,
+                    thermalPaperWidthMm: Number(this.formData.thermalPaperWidthMm) === 58 ? 58 : 80,
+                    thermalBottomFeedMm: Math.max(0, Math.min(40, parseInt(this.formData.thermalBottomFeedMm, 10) || 0)),
                 });
                 this.applyUpdatedSettings(res?.data);
                 this.markSaved();

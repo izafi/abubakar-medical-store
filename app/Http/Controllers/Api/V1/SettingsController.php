@@ -39,6 +39,10 @@ class SettingsController extends Controller
         'expiry_warning_days' => 'expiry_warning_days',
         'nearExpiryDays' => 'near_expiry_days',
         'near_expiry_days' => 'near_expiry_days',
+        'thermalPaperWidthMm' => 'thermal_paper_width_mm',
+        'thermal_paper_width_mm' => 'thermal_paper_width_mm',
+        'thermalBottomFeedMm' => 'thermal_bottom_feed_mm',
+        'thermal_bottom_feed_mm' => 'thermal_bottom_feed_mm',
     ];
 
     protected const STORE_KEYS = [
@@ -52,6 +56,8 @@ class SettingsController extends Controller
         'email',
         'address',
         'licenseNumber', 'license_number',
+        'thermalPaperWidthMm', 'thermal_paper_width_mm',
+        'thermalBottomFeedMm', 'thermal_bottom_feed_mm',
     ];
 
     protected const INVENTORY_KEYS = [
@@ -113,6 +119,24 @@ class SettingsController extends Controller
             }
         }
 
+        foreach (['thermalPaperWidthMm', 'thermal_paper_width_mm'] as $k) {
+            if (array_key_exists($k, $body)) {
+                if (! in_array((int) $body[$k], [58, 80], true)) {
+                    $errors[] = 'Thermal paper width must be either 58mm or 80mm';
+                }
+                break;
+            }
+        }
+
+        foreach (['thermalBottomFeedMm', 'thermal_bottom_feed_mm'] as $k) {
+            if (array_key_exists($k, $body)) {
+                if (! is_numeric($body[$k]) || (int) $body[$k] < 0 || (int) $body[$k] > 40) {
+                    $errors[] = 'Thermal bottom feed margin must be between 0 and 40 mm';
+                }
+                break;
+            }
+        }
+
         return $errors;
     }
 
@@ -152,6 +176,9 @@ class SettingsController extends Controller
 
         foreach (self::FIELD_MAP as $inputKey => $column) {
             if (array_key_exists($inputKey, $body) && $body[$inputKey] !== null) {
+                if (in_array($column, ['thermal_paper_width_mm', 'thermal_bottom_feed_mm'], true) && ! Schema::hasColumn('settings', $column)) {
+                    continue;
+                }
                 $val = $body[$inputKey];
                 $setting->{$column} = is_string($val) ? trim($val) : $val;
             }
@@ -180,6 +207,9 @@ class SettingsController extends Controller
         foreach (self::STORE_KEYS as $inputKey) {
             if (array_key_exists($inputKey, $body) && $body[$inputKey] !== null) {
                 $column = self::FIELD_MAP[$inputKey];
+                if (in_array($column, ['thermal_paper_width_mm', 'thermal_bottom_feed_mm'], true) && ! Schema::hasColumn('settings', $column)) {
+                    continue;
+                }
                 $val = $body[$inputKey];
                 $setting->{$column} = is_string($val) ? trim($val) : $val;
                 $modified = true;

@@ -194,7 +194,7 @@ button:disabled,
         padding: 0 !important;
         width: 100% !important;
         height: auto !important;
-        min-height: 100% !important;
+        min-height: 0 !important;
         overflow: visible !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;

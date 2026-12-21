@@ -25,6 +25,8 @@ class Setting extends Model
         'low_stock_threshold',
         'expiry_warning_days',
         'near_expiry_days',
+        'thermal_paper_width_mm',
+        'thermal_bottom_feed_mm',
         'updated_by',
         'updated_by_employee_id',
     ];
@@ -35,6 +37,8 @@ class Setting extends Model
             'low_stock_threshold' => 'integer',
             'expiry_warning_days' => 'integer',
             'near_expiry_days' => 'integer',
+            'thermal_paper_width_mm' => 'integer',
+            'thermal_bottom_feed_mm' => 'integer',
         ];
     }
 
@@ -57,6 +61,8 @@ class Setting extends Model
             'low_stock_threshold' => 15,
             'expiry_warning_days' => 60,
             'near_expiry_days' => 60,
+            'thermal_paper_width_mm' => 80,
+            'thermal_bottom_feed_mm' => 8,
             'updated_by' => 'System Default',
             'updated_by_employee_id' => '',
         ];
@@ -91,6 +97,13 @@ class Setting extends Model
             }
 
             $setting->low_stock_threshold = max(1, (int) ($setting->low_stock_threshold ?? 15));
+
+            if (array_key_exists('thermal_paper_width_mm', $setting->attributes)) {
+                $setting->thermal_paper_width_mm = ((int) $setting->thermal_paper_width_mm === 58) ? 58 : 80;
+            }
+            if (array_key_exists('thermal_bottom_feed_mm', $setting->attributes)) {
+                $setting->thermal_bottom_feed_mm = max(0, min(40, (int) $setting->thermal_bottom_feed_mm));
+            }
 
             // 3. Synchronize currency -> currency_symbol
             if (! empty($setting->currency)) {
@@ -178,6 +191,16 @@ class Setting extends Model
         return (int) ($this->attributes['near_expiry_days'] ?? 60);
     }
 
+    public function getThermalPaperWidthMmAttribute(): int
+    {
+        return ((int) ($this->attributes['thermal_paper_width_mm'] ?? 80) === 58) ? 58 : 80;
+    }
+
+    public function getThermalBottomFeedMmAttribute(): int
+    {
+        return max(0, min(40, (int) ($this->attributes['thermal_bottom_feed_mm'] ?? 8)));
+    }
+
     public function getUpdatedByAttribute(): string
     {
         return (string) ($this->attributes['updated_by'] ?? 'System Default');
@@ -209,6 +232,8 @@ class Setting extends Model
             'lowStockThreshold' => (int) $this->low_stock_threshold,
             'expiryWarningDays' => (int) $this->expiry_warning_days,
             'nearExpiryDays' => (int) $this->near_expiry_days,
+            'thermalPaperWidthMm' => (int) $this->thermal_paper_width_mm,
+            'thermalBottomFeedMm' => (int) $this->thermal_bottom_feed_mm,
             'updatedBy' => $this->updated_by,
             'updatedByEmployeeId' => $this->updated_by_employee_id,
             'createdAt' => $this->created_at?->toIso8601String(),
